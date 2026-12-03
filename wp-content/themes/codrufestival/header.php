@@ -179,7 +179,7 @@
     <div class="site-mobile-menu site-navbar-target">
         <div class="site-mobile-menu-header">
             <div class="site-mobile-menu-close">
-                <span class="icon-close2 js-menu-toggle"></span>
+                <button type="button" class="js-menu-toggle" aria-label="<?php echo esc_attr(get_multilingual_text('Închide meniul', 'Close menu')); ?>"><span class="icon-close2"></span></button>
             </div>
         </div>
         <div class="site-mobile-menu-body">

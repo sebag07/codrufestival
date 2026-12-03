@@ -46,6 +46,16 @@ jQuery(window).on("load", function () {
 //     filterIsotope(category);
 //     lightboxFilter(category);
 // });
+// Lets style.css hide the focus ring that text fields would otherwise show on a mouse click.
+document.addEventListener('pointerdown', function () {
+  document.documentElement.setAttribute('data-pointer-focus', '');
+}, true);
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Tab') {
+    document.documentElement.removeAttribute('data-pointer-focus');
+  }
+}, true);
+
 jQuery(function () {
 
     var bindSiteMenuToggle = function () {
@@ -58,9 +68,32 @@ jQuery(function () {
           if (jQuery('body').hasClass('offcanvas-menu')) {
             jQuery('body').removeClass('offcanvas-menu');
             $this.removeClass('active');
+            jQuery('.site-menu-toggle').get(0).focus({ preventScroll: true });
           } else {
             jQuery('body').addClass('offcanvas-menu');
             $this.addClass('active');
+            // The menu sits before the header in the DOM, so Tab from the burger would skip it.
+            jQuery('.site-mobile-menu-close button').trigger('focus');
+          }
+        });
+
+      jQuery(document)
+        .off('keydown.codruMenuToggle focusin.codruMenuToggle')
+        .on('keydown.codruMenuToggle', function (e) {
+          if (e.key === 'Escape' && jQuery('body').hasClass('offcanvas-menu')) {
+            jQuery('body').removeClass('offcanvas-menu');
+            jQuery('.site-menu-toggle').get(0).focus({ preventScroll: true });
+          }
+        })
+        // Tabbing past the last link closes the menu rather than focusing the page behind it.
+        .on('focusin.codruMenuToggle', function (e) {
+          var $target = jQuery(e.target);
+          if (
+            jQuery('body').hasClass('offcanvas-menu') &&
+            !$target.closest('.site-mobile-menu').length &&
+            !$target.is('.site-menu-toggle')
+          ) {
+            jQuery('body').removeClass('offcanvas-menu');
           }
         });
     };

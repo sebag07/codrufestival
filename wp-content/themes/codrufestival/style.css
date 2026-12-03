@@ -574,12 +574,17 @@ a:hover {
     -webkit-transition: 0.2s all cubic-bezier(0.66, 0.2, 0.48, 0.9);
     -o-transition: 0.2s all cubic-bezier(0.66, 0.2, 0.48, 0.9);
     transition: 0.2s all cubic-bezier(0.66, 0.2, 0.48, 0.9);
+    /* Closed, the menu is only moved off-screen, so without this its links stay in the Tab order. */
+    visibility: hidden;
 }
 
 .offcanvas-menu .site-mobile-menu {
     -webkit-transform: translateX(0%);
     -ms-transform: translateX(0%);
     transform: translateX(0%);
+    visibility: visible;
+    /* Visible straight away so main.js can move focus in; closing keeps the 0.2s so the slide-out shows. */
+    transition: 0.2s transform cubic-bezier(0.66, 0.2, 0.48, 0.9);
 }
 
 .festival-timer {
@@ -1199,7 +1204,6 @@ a:hover {
 .btn:hover,
 .btn:focus,
 .btn:active {
-    outline: none;
     -webkit-box-shadow: none !important;
     box-shadow: none !important;
 }
@@ -1767,8 +1771,80 @@ footer .row {
 
 /* CONTACT */
 
-*:focus {
+/* KEYBOARD FOCUS
+ * Mouse and touch focus stays invisible; keyboard focus always gets a ring. Bootstrap, WPForms and
+ * Brevo all strip outlines with their own :focus rules, so the ring has to be !important.
+ * tabindex="-1" is left out because those are containers focused by script (popups, dialogs), not controls.
+ * Text fields match :focus-visible even on a mouse click, so js/main.js sets data-pointer-focus on <html>
+ * from pointerdown until the next Tab press. Without JS the ring simply always shows.
+ * The careers form has its own, more specific rule in assets/react-islands/src/styles.css.
+ */
+*:focus:not(:focus-visible) {
     outline: none !important;
+}
+
+:focus-visible:not([tabindex='-1']) {
+    outline: 3px solid var(--button-color) !important;
+    outline-offset: 2px;
+}
+
+html[data-pointer-focus] :focus-visible {
+    outline: none !important;
+}
+
+/* Several buttons use transition: all, which would fade the ring in from black over half a second. */
+html:not([data-pointer-focus]) :focus-visible:not(.codru-careers *) {
+    transition: none !important;
+}
+
+/* Green, orange and white controls: the brand green ring would blend in, so they get white. */
+.heroButtonMenu:focus-visible,
+.codru-general-button:focus-visible,
+.card-button a:focus-visible,
+.wpforms-submit:focus-visible,
+.sib-form-block__button:focus-visible,
+.codru-spin-wheel__spin:focus-visible,
+.codru-spin-wheel__copy:focus-visible,
+.codru-spin-wheel__cta:focus-visible {
+    outline-color: #fff !important;
+}
+
+.codru-expandable-card__close:focus-visible {
+    outline-color: var(--main-color) !important;
+}
+
+/* The scrolling mobile menu body would clip a ring drawn outside the link. */
+.site-mobile-menu .site-nav-wrap > li > a:focus-visible {
+    outline-offset: -3px !important;
+}
+
+/* Brevo's input sits inside a white pill, where a green ring has too little contrast: ring the pill. */
+.sib-form .entry__field .input:focus-visible {
+    outline: none !important;
+}
+
+html:not([data-pointer-focus]) .sib-form .entry__field:focus-within {
+    outline: 3px solid var(--button-color);
+    outline-offset: 2px;
+}
+
+/* Brevo hides the real checkbox with opacity: 0 and draws this span instead. */
+.sib-form .input_replaced:focus-visible + .checkbox {
+    outline: 3px solid var(--button-color);
+    outline-offset: 2px;
+}
+
+/* The arrows are Font Awesome icons and that font is not loaded, so these buttons render at 0x0
+ * and would be invisible Tab stops. Remove this rule if the arrows are ever given a visible icon. */
+.partners-owl .owl-nav {
+    visibility: hidden;
+}
+
+.site-mobile-menu-close button {
+    padding: 0;
+    color: inherit;
+    background: none;
+    border: 0;
 }
 
 #contact .container {
