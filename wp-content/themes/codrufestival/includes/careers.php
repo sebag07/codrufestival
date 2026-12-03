@@ -409,6 +409,68 @@ function codrufestival_careers_recipient(): string
 }
 
 /**
+ * The application email as HTML, so each question stands out from its answer. Every value
+ * comes from the applicant, so all of it is escaped. Styles are inline for email clients.
+ *
+ * @param array{name:string,email:string,phone:string,social_links:list<string>} $applicant
+ * @param list<array{label:string,value:string}> $answers
+ */
+function codrufestival_careers_email_html(WP_Post $job, array $applicant, array $answers): string
+{
+    $navy = '#071466';
+    $green = '#67e816';
+    $muted = '#6b7090';
+    $text = '#1d2140';
+
+    $row = static function (string $label, string $value_html) use ($muted, $text): string {
+        return '<tr>'
+            . '<td style="padding:6px 16px 6px 0;width:120px;vertical-align:top;font-size:13px;color:' . $muted . ';">' . esc_html($label) . '</td>'
+            . '<td style="padding:6px 0;vertical-align:top;font-size:15px;color:' . $text . ';">' . $value_html . '</td>'
+            . '</tr>';
+    };
+
+    $links = array_map(
+        static fn(string $url): string => '<div style="padding:0 0 8px;"><a href="' . esc_url($url) . '" style="color:' . $navy . ';">' . esc_html($url) . '</a></div>',
+        $applicant['social_links']
+    );
+
+    $candidate = $row('Nume', '<strong>' . esc_html($applicant['name']) . '</strong>')
+        . $row('Email', '<a href="mailto:' . esc_attr($applicant['email']) . '" style="color:' . $navy . ';">' . esc_html($applicant['email']) . '</a>')
+        . $row('Telefon', '<a href="tel:' . esc_attr(preg_replace('/[^+\d]/', '', $applicant['phone'])) . '" style="color:' . $navy . ';">' . esc_html($applicant['phone']) . '</a>')
+        . $row('Linkuri', implode('', $links))
+        . $row('CV', 'Atașat la acest email');
+
+    $answer_blocks = '';
+
+    foreach (array_values($answers) as $index => $answer) {
+        $value = $answer['value'] !== ''
+            ? nl2br(esc_html($answer['value']))
+            : '<span style="color:' . $muted . ';font-style:italic;">Fără răspuns</span>';
+
+        $answer_blocks .= '<div style="margin:0 0 14px;padding:14px 16px;background:#f4f5f9;border-left:4px solid ' . $green . ';">'
+            . '<p style="margin:0 0 6px;font-size:13px;font-weight:bold;color:' . $navy . ';">' . ($index + 1) . '. ' . esc_html($answer['label']) . '</p>'
+            . '<p style="margin:0;font-size:15px;line-height:1.55;color:' . $text . ';">' . $value . '</p>'
+            . '</div>';
+    }
+
+    $section_title = static fn(string $title): string => '<p style="margin:0 0 10px;font-size:12px;font-weight:bold;letter-spacing:0.08em;text-transform:uppercase;color:' . $muted . ';">' . esc_html($title) . '</p>';
+
+    return '<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>'
+        . '<body style="margin:0;padding:0;background:#f4f5f9;font-family:Arial,Helvetica,sans-serif;color:' . $text . ';">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f5f9;"><tr><td align="center" style="padding:24px 12px;">'
+        . '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden;">'
+        . '<tr><td style="background:' . $navy . ';padding:24px 28px;">'
+        . '<p style="margin:0 0 6px;font-size:12px;font-weight:bold;letter-spacing:0.08em;text-transform:uppercase;color:' . $green . ';">Aplicare nouă</p>'
+        . '<p style="margin:0;font-size:22px;font-weight:bold;color:#ffffff;">' . esc_html(get_the_title($job)) . '</p>'
+        . '</td></tr>'
+        . '<tr><td style="padding:24px 28px 8px;">' . $section_title('Candidat')
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . $candidate . '</table></td></tr>'
+        . ($answer_blocks !== '' ? '<tr><td style="padding:16px 28px 8px;">' . $section_title('Răspunsuri') . $answer_blocks . '</td></tr>' : '')
+        . '<tr><td style="padding:0 0 16px;"></td></tr>'
+        . '</table></td></tr></table></body></html>';
+}
+
+/**
  * The CV is only attached to the email. It is never kept on the server.
  *
  * @param array{name:string,email:string,phone:string,social_links:list<string>} $applicant
@@ -417,30 +479,7 @@ function codrufestival_careers_recipient(): string
  */
 function codrufestival_careers_send_application(WP_Post $job, array $applicant, array $answers, array $cv): bool
 {
-    $terms = get_the_terms($job, CODRUFESTIVAL_JOB_DEPARTMENT_TAXONOMY);
-    $department = is_array($terms) ? implode(', ', wp_list_pluck($terms, 'name')) : '-';
     $title = get_the_title($job);
-
-    $lines = array(
-        'Poziție: ' . $title,
-        'Departament: ' . $department,
-        'Link: ' . get_permalink($job),
-        '',
-        'Nume: ' . $applicant['name'],
-        'Email: ' . $applicant['email'],
-        'Telefon: ' . $applicant['phone'],
-        '',
-        'Linkuri sociale și portofoliu:',
-    );
-
-    array_push($lines, ...$applicant['social_links']);
-
-    foreach ($answers as $answer) {
-        array_push($lines, '', $answer['label'], $answer['value'] !== '' ? $answer['value'] : '-');
-    }
-
-    array_push($lines, '', 'Consimțământ GDPR acordat la: ' . current_time('Y-m-d H:i'));
-
     $reply_name = str_replace(array('"', '<', '>', ','), '', $applicant['name']);
     $extension = strtolower((string) pathinfo($cv['name'], PATHINFO_EXTENSION));
     $file_name = sanitize_file_name('CV-' . remove_accents($applicant['name'])) . '.' . $extension;
@@ -457,9 +496,9 @@ function codrufestival_careers_send_application(WP_Post $job, array $applicant, 
         return (bool) wp_mail(
             codrufestival_careers_recipient(),
             sprintf('[Cariere] %s - %s', wp_specialchars_decode($title, ENT_QUOTES), $applicant['name']),
-            implode("\n", $lines),
+            codrufestival_careers_email_html($job, $applicant, $answers),
             array(
-                'Content-Type: text/plain; charset=UTF-8',
+                'Content-Type: text/html; charset=UTF-8',
                 sprintf('Reply-To: %s <%s>', $reply_name, $applicant['email']),
             ),
             array($attachment)
