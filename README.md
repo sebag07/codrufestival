@@ -57,9 +57,24 @@ The committed build outputs are:
 ```text
 wp-content/themes/codrufestival/assets/react-islands/dist/react-islands.js
 wp-content/themes/codrufestival/assets/react-islands/dist/react-islands.css
+wp-content/themes/codrufestival/assets/react-islands/dist/careers-form.js
 ```
 
 Keep `node_modules/` uncommitted.
+
+## Careers
+
+Jobs live under **Jobs** in wp-admin, grouped by **Jobs > Departments**. To move a job to another department, change it on the job or through Quick Edit. To close a job, unpublish it.
+
+- Each job has a location, an employment type and its own application questions (ACF, `acf-json/group_codru_job_opening.json`). Jobs and departments are translated with WPML, and a job only appears in a language once it has a translation there.
+- The listing is a normal page using the **Careers** template. Create it once per environment, plus its English translation. Job URLs are `/cariere/<job>/`.
+- Every application asks for name, email, phone, up to 5 social links and a CV, and each job adds its own questions (2-3 about experience).
+- Applications are emailed with `wp_mail()`, which Post SMTP handles, to the address in **Options > Careers**. The CV is attached to the email and is not stored on the server.
+- The code is in `includes/careers.php`, `templates/careers.php` and `single-job_opening.php`.
+
+The form is built with shadcn/ui components (`assets/react-islands/src/components/ui`, added with `npx shadcn@latest add <component>`). `attachment.jsx` is the exception: it is ported by hand because the upstream component requires Tailwind v4. Tailwind preflight is off and Bootstrap is loaded, so shadcn components need the `.codru-ui` class on a parent, or on their own element if they render in a portal. It defines their tokens and resets, in `assets/react-islands/src/styles.css`.
+
+The form ships as a separate bundle, `careers-form.js`, that only job pages load. It uses React from `react-islands.js`. `npm run build` builds both bundles, and `npm run dev:careers-form` watches the form.
 
 ## Git Hooks
 

@@ -1815,6 +1815,472 @@ body.codru-gallery-lightbox-open {
   }
 }
 
+/* shadcn/ui scope. Tailwind preflight is off, so the resets the components rely on live here. */
+.codru-ui {
+  --background: 0 0% 100%;
+  --foreground: 232 87% 21%;
+  --card: 0 0% 100%;
+  --card-foreground: 232 87% 21%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 232 87% 21%;
+  --primary: 97 83% 50%;
+  --primary-foreground: 0 0% 0%;
+  --secondary: 225 40% 95%;
+  --secondary-foreground: 232 87% 21%;
+  --muted: 225 40% 95%;
+  --muted-foreground: 230 20% 40%;
+  --accent: 225 40% 95%;
+  --accent-foreground: 232 87% 21%;
+  --destructive: 0 72% 42%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 228 25% 85%;
+  --input: 228 22% 72%;
+  --ring: 232 87% 21%;
+  color: hsl(var(--foreground));
+}
+
+:where(.codru-ui, .codru-ui *, .codru-ui *::before, .codru-ui *::after) {
+  border-color: hsl(var(--border));
+  border-style: solid;
+  border-width: 0;
+  box-sizing: border-box;
+}
+
+:where(.codru-ui) :where(button, input, select, textarea) {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+}
+
+/*
+ * While a Radix Select is open it sets pointer-events: none on the body, which swallows
+ * clicks on the rest of the form. This lets a click close the menu and reach its target.
+ */
+body[data-scroll-locked] {
+  pointer-events: auto !important;
+}
+
+/* Keeps the Select menu the same width as its field, allowing for the menu's own border. */
+.codru-ui [data-radix-select-viewport] {
+  min-width: calc(var(--radix-select-trigger-width) - 2px) !important;
+}
+
+/*
+ * Keyboard focus. style.css removes every outline with *:focus { outline: none !important },
+ * and the .shadow-sm override below hides shadcn's box-shadow rings, so this needs !important.
+ */
+.codru-careers :is(a, button, input, textarea, [role='combobox']):focus-visible {
+  outline: 2px solid var(--button-color, #67e816) !important;
+  outline-offset: 2px;
+}
+
+.codru-careers .codru-job-form button[type='submit']:focus-visible {
+  outline-color: #fff !important;
+}
+
+.codru-careers .codru-job-form [data-slot='attachment-action']:focus-visible {
+  outline-color: currentColor !important;
+  outline-offset: 0;
+}
+
+.codru-ui [data-slot='attachment-trigger'] {
+  border-radius: inherit;
+}
+
+/* The whole card or segment shows focus, so the control inside it doesn't need its own outline. */
+.codru-careers :is(.codru-choice-card, .codru-segment) :is([role='radio'], [role='checkbox']):focus-visible {
+  outline: none !important;
+}
+
+/* style.css has a legacy .grid::after clearfix, which would add an empty row to every grid. */
+.codru-ui .grid::after {
+  content: none;
+}
+
+/* The theme loads Bootstrap, whose !important utilities share these class names. */
+.codru-ui .shadow,
+.codru-ui .shadow-sm {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08) !important;
+}
+
+.codru-ui .border {
+  border-color: hsl(var(--input)) !important;
+}
+
+.codru-ui .border-primary {
+  border-color: hsl(var(--foreground)) !important;
+}
+
+.codru-ui .text-primary {
+  color: hsl(var(--foreground)) !important;
+}
+
+.codru-ui .bg-primary {
+  background-color: hsl(var(--primary)) !important;
+}
+
+.codru-ui .bg-primary:hover {
+  background-color: var(--button-color-hover, #fff) !important;
+}
+
+.codru-ui [data-slot='attachment'][data-state='error'],
+.codru-ui [data-slot='attachment']:has([aria-invalid='true']) {
+  border-color: hsl(var(--destructive)) !important;
+}
+
+/* A plain class because Bootstrap's .gap-2 !important would beat the Radix group's utilities. */
+.codru-ui .codru-ui__choices {
+  display: grid;
+  gap: 12px !important;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+/* shadcn Choice Card (FieldLabel wrapping Field), selected in the brand green. */
+.codru-ui .codru-ui__choices .codru-choice-card {
+  --foreground: 232 87% 21%;
+  background: #fff;
+  border: 1px solid #fff;
+  border-radius: 8px;
+  color: hsl(var(--foreground));
+  cursor: pointer;
+  margin: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  user-select: none;
+}
+
+.codru-ui .codru-choice-card:hover {
+  border-color: var(--button-color, #67e816);
+}
+
+.codru-ui .codru-choice-card:has(:focus-visible) {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.codru-ui .codru-choice-card:has([data-state='checked']) {
+  --foreground: 0 0% 0%;
+  --primary: 0 0% 0%;
+  --primary-foreground: 97 83% 50%;
+  background: var(--button-color, #67e816);
+  border-color: var(--button-color, #67e816);
+}
+
+.codru-ui .codru-ui__choices[aria-invalid='true'] .codru-choice-card {
+  border-color: hsl(var(--destructive));
+}
+
+/* Compact segmented control for radio questions. The real radio stays in each label, visually hidden. */
+.codru-ui .codru-ui__segments {
+  background: #fff;
+  border-radius: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 !important;
+  max-width: 100%;
+  overflow: hidden;
+  width: fit-content;
+}
+
+/* box-shadow, because a third-party stylesheet on the page removes outlines from invalid fields. */
+.codru-ui .codru-ui__segments[aria-invalid='true'] {
+  box-shadow: 0 0 0 2px hsl(var(--destructive));
+}
+
+.codru-ui .codru-segment {
+  color: var(--main-color, #071466);
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+  min-width: 84px;
+  padding: 10px 20px;
+  position: relative;
+  text-align: center;
+  transition: background-color 0.15s ease;
+  user-select: none;
+}
+
+.codru-ui .codru-segment + .codru-segment {
+  border-left: 1px solid hsl(228 25% 85%);
+}
+
+.codru-ui .codru-segment:hover {
+  background: hsl(228 45% 92%);
+}
+
+.codru-ui .codru-segment:has([data-state='checked']) {
+  background: var(--button-color, #67e816);
+  color: #000;
+}
+
+.codru-ui .codru-segment:has(:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
+}
+
+.codru-ui__choice {
+  color: hsl(var(--foreground));
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.codru-ui__choice a {
+  color: inherit;
+  text-decoration: underline !important;
+}
+
+/* Matches the ticket cards. Fields stay solid white, so they don't blur into the card. */
+.codru-job-form {
+  --foreground: 0 0% 100%;
+  --muted-foreground: 228 45% 85%;
+  --destructive: 0 100% 82%;
+  --input: 0 0% 100%;
+  --ring: 97 83% 50%;
+  background: var(--main-color, #071466);
+  border-radius: 20px;
+  padding: 32px;
+}
+
+.codru-job-form input:not([type='file']),
+.codru-job-form textarea,
+.codru-job-form [role='combobox'] {
+  background-color: #fff !important; /* Beats Bootstrap's .bg-transparent !important. */
+  color: var(--main-color, #071466);
+}
+
+.codru-job-form [role='combobox'][data-placeholder] {
+  color: #5b736a;
+}
+
+.codru-job-form__honeypot {
+  height: 1px;
+  left: -9999px;
+  position: absolute;
+  width: 1px;
+}
+
+.codru-job-form__error {
+  color: hsl(var(--destructive));
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.codru-job-form--sent:focus {
+  outline: none;
+}
+
+.codru-job-form__sent-title {
+  color: hsl(var(--foreground));
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.codru-job-form__sent-text {
+  color: hsl(var(--foreground));
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Careers pages */
+.codru-careers,
+.codru-careers__title,
+.codru-careers__department-title,
+.codru-careers__lede p,
+.codru-careers__empty {
+  color: #fff;
+}
+
+.codru-careers {
+  padding: 140px 0 80px;
+}
+
+.codru-careers__wrap {
+  margin: 0 auto;
+  max-width: 880px;
+  padding: 0 32px;
+  width: 100%;
+}
+
+.codru-careers__intro {
+  margin-bottom: 48px;
+}
+
+.codru-careers__title {
+  font-size: clamp(34px, 11vw, 72px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.codru-careers__lede {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+
+.codru-careers__lede p:last-child {
+  margin-bottom: 0;
+}
+
+.codru-careers__department {
+  margin-bottom: 48px;
+}
+
+.codru-careers__department-title {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0 0 16px;
+}
+
+.codru-careers__department .codru-careers__department-title {
+  border-bottom: 2px solid #fff;
+  margin: 0;
+  padding-bottom: 12px;
+}
+
+.codru-careers__jobs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.codru-careers__job {
+  align-items: center;
+  border-bottom: 1px solid rgb(255 255 255 / 0.35);
+  color: #fff;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  padding: 20px 0;
+  text-decoration: none;
+  transition: background-color 0.15s ease, padding 0.15s ease;
+}
+
+.codru-careers__job:hover {
+  color: #fff;
+}
+
+.codru-careers__job-text {
+  align-items: baseline;
+  display: flex;
+  flex: 1;
+  gap: 24px;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.codru-careers__job-title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.codru-careers__job-meta {
+  color: var(--button-color, #67e816);
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.codru-careers__intro .codru-careers__job-meta {
+  font-size: 16px;
+  margin-top: 20px;
+}
+
+@media (hover: hover) {
+  .codru-careers__job:hover {
+    background: var(--button-color, #67e816);
+    color: #000;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .codru-careers__job:hover .codru-careers__job-meta,
+  .codru-careers__job:hover .codru-careers__job-arrow {
+    color: #000;
+  }
+}
+
+.codru-careers__job-arrow {
+  color: var(--button-color, #67e816);
+  flex-shrink: 0;
+  font-size: 22px;
+}
+
+.codru-careers__empty {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.codru-careers__back {
+  color: #fff;
+  display: inline-block;
+  font-size: 15px;
+  margin-bottom: 24px;
+  text-decoration: none;
+}
+
+.codru-careers__back:hover {
+  color: var(--button-color, #67e816);
+}
+
+.codru-careers__description {
+  margin-bottom: 56px;
+}
+
+.codru-careers__description,
+.codru-careers__description p,
+.codru-careers__description li {
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.codru-careers__description a {
+  color: var(--button-color, #67e816);
+}
+
+.codru-careers__description h2,
+.codru-careers__description h3 {
+  color: #fff;
+  font-weight: 700;
+  margin: 32px 0 12px;
+}
+
+.codru-careers__apply {
+  scroll-margin-top: 100px;
+}
+
+@media (max-width: 767px) {
+  .codru-careers {
+    padding: 120px 0 56px;
+  }
+
+  .codru-careers__wrap {
+    padding: 0 16px;
+  }
+
+  .codru-careers__job-text {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .codru-job-form {
+    padding: 20px;
+  }
+
+  .codru-ui .codru-ui__choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Plantare CODRU: homepage section, /plantari/ archive and single edition pages. */
 
 .codru-plantations {

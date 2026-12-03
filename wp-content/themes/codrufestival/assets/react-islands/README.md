@@ -13,8 +13,12 @@ assets/react-islands/
 +-- dist/
 |   +-- react-islands.css
 |   +-- react-islands.js
+|   +-- careers-form.js
 +-- src/
     +-- components/
+    |   +-- ui/
+    +-- lib/
+    +-- careers-form.jsx
     +-- main.jsx
     +-- styles.css
 ```

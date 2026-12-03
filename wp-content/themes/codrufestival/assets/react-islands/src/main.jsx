@@ -1,4 +1,5 @@
 import React from 'react';
+import ReactDOM from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { ArtistExpandableCards } from './components/ArtistExpandableCards.jsx';
 import { BrandCultureCards } from './components/BrandCultureCards.jsx';
@@ -82,9 +83,12 @@ const observeReactIslands = () => {
 };
 
 window.CodruFestivalReactIslands = {
+  React,
+  ReactDOM,
   mount: mountReactIslands,
   register(name, Component) {
     registry[name] = Component;
+    mountReactIslands();
   },
   registry,
 };

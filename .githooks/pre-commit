@@ -53,12 +53,12 @@ echo "pre-commit: rebuilding React Islands / Tailwind assets..."
   npm run build
 )
 
-if [[ ! -f "$DIST_DIR/react-islands.css" || ! -f "$DIST_DIR/react-islands.js" ]]; then
+if [[ ! -f "$DIST_DIR/react-islands.css" || ! -f "$DIST_DIR/react-islands.js" || ! -f "$DIST_DIR/careers-form.js" ]]; then
   echo "pre-commit: build did not produce expected dist files." >&2
   exit 1
 fi
 
-git add "$DIST_DIR/react-islands.css" "$DIST_DIR/react-islands.js"
+git add "$DIST_DIR/react-islands.css" "$DIST_DIR/react-islands.js" "$DIST_DIR/careers-form.js"
 
 if ! git diff --quiet -- "$DIST_DIR"; then
   echo "pre-commit: dist/ still has unstaged changes after build." >&2

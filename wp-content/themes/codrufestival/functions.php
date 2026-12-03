@@ -5,6 +5,7 @@ require get_template_directory() . '/includes/widgets/schedule.php';
 require get_template_directory() . '/includes/widgets/partners.php';
 require_once get_template_directory() . '/includes/ticket-live-data.php';
 require get_template_directory() . '/includes/spin-wheel.php';
+require get_template_directory() . '/includes/careers.php';
 require get_template_directory() . '/includes/plantations.php';
 
 function codrufestival_theme_setup()
@@ -381,6 +382,15 @@ if (function_exists('acf_add_options_page')) {
         'page_title' => 'Spin Wheel',
         'menu_title' => 'Spin Wheel',
         'menu_slug' => 'spin-wheel-options',
+        'capability' => 'edit_posts',
+        'redirect' => false,
+        'parent_slug' => 'general-options',
+    ));
+
+    acf_add_options_sub_page(array(
+        'page_title' => 'Careers',
+        'menu_title' => 'Careers',
+        'menu_slug' => 'careers-options',
         'capability' => 'edit_posts',
         'redirect' => false,
         'parent_slug' => 'general-options',

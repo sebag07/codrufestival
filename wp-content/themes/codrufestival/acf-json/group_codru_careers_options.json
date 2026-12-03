@@ -1,0 +1,33 @@
+{
+    "key": "group_codru_careers_options",
+    "title": "Careers",
+    "fields": [
+        {
+            "key": "field_codru_careers_recipient_email",
+            "label": "Applications email",
+            "name": "careers_recipient_email",
+            "type": "email",
+            "instructions": "Job applications and CVs are sent to this address. If empty, they go to the site admin email.",
+            "wpml_cf_preferences": 1
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "careers-options"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1794211200
+}
