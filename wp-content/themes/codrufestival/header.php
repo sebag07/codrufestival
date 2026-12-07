@@ -7,11 +7,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@150,500..900&family=Oswald:wght@300..700&display=swap" rel="stylesheet">
     <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="45b7bb1e-0efb-4c36-bac6-351f23f29ceb" data-blockingmode="auto" type="text/javascript"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
     <!-- Bootstrap CSS -->
-    <link rel="icon" type="image/png" href="/wp-content/themes/codrufestival/images/favicon-codru.png">
+    <link rel="icon" type="image/svg+xml" href="/wp-content/themes/codrufestival/images/codru7/favicon.svg">
+    <link rel="icon" type="image/png" sizes="48x48" href="/wp-content/themes/codrufestival/images/codru7/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/wp-content/themes/codrufestival/images/codru7/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/wp-content/themes/codrufestival/images/codru7/apple-touch-icon.png">
+    <meta name="theme-color" content="#0A0A0A">
     <link rel="stylesheet" href="/wp-content/themes/codrufestival/fonts/style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -37,19 +41,6 @@
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
 
-    <style>
-        :root {
-            --font-heading: "Science Gothic", sans-serif;
-            --font-variation-default: "slnt" 0, "wdth" 100, "CTRS" 0;
-        }
-
-        .font-science-gothic {
-            font-family: var(--font-heading);
-            font-optical-sizing: auto;
-            font-style: normal;
-            font-variation-settings: var(--font-variation-default);
-        }
-    </style>
 
     <title>CODRU Festival | 27-29 august 2027, Pădurea Verde, Timișoara, Romania</title>
 
@@ -229,8 +220,8 @@
     <!-- NAVBAR -->
     <header class="site-navbar">
         <div class="container-fluid site-navbar-container">
-            <div class="site-logo header-logo"><a href="/"><img src="/wp-content/themes/codrufestival/images/codru-logo-header.png"
-                        alt="CODRU Festival Logo"></a></div>
+            <div class="site-logo header-logo"><a href="/"><img src="/wp-content/themes/codrufestival/images/codru7/codru7-logo-white.svg"
+                        width="150" height="43" alt="CODRU 7 Festival"></a></div>
 
             <nav class="site-navigation right-cta-menu desktopMenu d-none d-lg-flex align-items-center" aria-label="Main navigation">
                 <ul class="site-menu desktop-site-menu d-none d-lg-flex ml-0 pl-0 desktop-only align-items-center">

@@ -27,11 +27,16 @@ module.exports = {
     },
     extend: {
       colors: {
+        // CODRU 7 palette, the same values as the --codru-* tokens in style.css.
         codru: {
-          main: '#071466',
-          secondary: '#12139b',
-          accent: '#67e816',
-          yellow: '#fbd233',
+          main: '#1a1a1a',
+          secondary: '#0a0a0a',
+          ink: '#0a0a0a',
+          accent: '#67ea17',
+          green: '#67ea17',
+          pink: '#f3459a',
+          yellow: '#fff80c',
+          orange: '#ff8a1f',
         },
         // shadcn/ui tokens. The values are defined on .codru-ui in styles.css.
         background: 'hsl(var(--background))',
@@ -76,7 +81,10 @@ module.exports = {
         30: '7.5rem',
       },
       fontFamily: {
-        heading: ['"Science Gothic"', 'sans-serif'],
+        // The same families as --font-display and --font-body in style.css. Pair font-display with
+        // [font-stretch:150%] to get the wide cut.
+        display: ['Anybody', '"Arial Black"', 'sans-serif'],
+        body: ['Oswald', '"Arial Narrow"', 'sans-serif'],
       },
     },
   },

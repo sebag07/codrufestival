@@ -12,7 +12,19 @@
 ------------------------------------------------------- */
 
 :root {
-    --artist-level-color-primary: #fbd233;
+    /*
+     * CODRU 7 palette. The neon colours come from the edition's artwork: green from the logo and share images,
+     * pink, yellow and orange from the hero animation. Neon works as accent and fill, not as page background:
+     * pages are ink (near-black) so white text keeps its contrast. Put black text on neon fills, never white.
+     */
+    --codru-neon-green: #67ea17;
+    --codru-neon-pink: #f3459a;
+    --codru-neon-yellow: #fff80c;
+    --codru-neon-orange: #ff8a1f;
+    --codru-ink: #0a0a0a;
+    --codru-ink-raised: #1a1a1a;
+
+    --artist-level-color-primary: var(--codru-neon-yellow);
     --artist-level-color-secondary: #fff;
     --artist-level-font-size-1: 60px;
     --artist-level-font-size-2: 44px;
@@ -20,13 +32,14 @@
     --artist-level-font-size-4: 26px;
     --artist-level-font-size-5: 19px;
     --artist-level-font-size-6: 16px;
-    --main-color: #071466;
-    --secondary-color: #12139b;
-    --button-color: #67e816;
+    /* Pre-CODRU 7 names, kept so existing rules follow the new palette. They used to be navy and royal blue. */
+    --main-color: var(--codru-ink-raised); /* cards and raised panels */
+    --secondary-color: var(--codru-ink); /* page, header, footer and menu background */
+    --button-color: var(--codru-neon-green);
     --button-color-hover: #fff;
     --button-text-color: #000;
     --button-text-color-hover: #fff;
-    --button-secondary-color-hover: #12139b;
+    --button-secondary-color-hover: var(--codru-neon-pink);
 }
 
 html {
@@ -48,24 +61,23 @@ html {
 }
 
 :root {
-    --font-heading: "Science Gothic", sans-serif;
-    --font-variation-default: "slnt" 0, "wdth" 100, "CTRS" 0;
-}
-.font-science-gothic {
-    font-family: var(--font-heading);
-    font-optical-sizing: auto;
-    font-style: normal;
-    font-variation-settings: var(--font-variation-default);
+    /*
+     * CODRU 7 type. The brand pairs Base Neue SuperExpanded Bold with Oswald Bold. Base Neue is not on
+     * Google Fonts, so headings use Anybody at its widest (wdth 150), the closest Google match. Oswald sets
+     * everything else. Anybody is very wide: keep long labels, buttons and small text in Oswald.
+     * header.php loads both from Google Fonts.
+     */
+    --font-display: "Anybody", "Arial Black", sans-serif;
+    --font-display-stretch: 150%;
+    --font-body: "Oswald", "Arial Narrow", sans-serif;
 }
 
 body {
-    font-family: var(--font-heading), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    font-family: var(--font-body), -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     background-color: var(--secondary-color);
     position: relative;
-    font-optical-sizing: auto;
-    font-variation-settings: var(--font-variation-default);
 }
 
 body:before {
@@ -107,9 +119,28 @@ h6,
 .h4,
 .h5,
 .h6 {
-    font-family: var(--font-heading), sans-serif !important;
-    font-optical-sizing: auto;
-    font-variation-settings: var(--font-variation-default);
+    font-family: var(--font-display) !important;
+    font-stretch: var(--font-display-stretch);
+    /* The display face ships upright only: older italic heading rules render upright instead of a faked slant. */
+    font-synthesis: none;
+    /* Last resort for words longer than a phone screen, such as "RESPONSABILITĂȚI" in the festival rules. */
+    overflow-wrap: break-word;
+}
+
+/*
+ * The display face is about half again as wide as the old one, and the heading sizes across the theme were
+ * set for the old one. Below desktop, cap h1 and h2 to the screen width so long Romanian words
+ * ("plantează", "Contactează-ne") never run off the screen. !important because those sizes are set by
+ * many page-specific selectors.
+ */
+@media (max-width: 991px) {
+    h1, .h1 { font-size: min(6.5vw, 44px) !important; }
+    h2, .h2 { font-size: min(5vw, 40px) !important; }
+}
+
+@media (max-width: 575px) {
+    h1, .h1 { font-size: min(8.5vw, 34px) !important; }
+    h2, .h2 { font-size: min(7vw, 28px) !important; }
 }
 
 a {
@@ -1959,7 +1990,7 @@ html:not([data-pointer-focus]) .sib-form .entry__field:focus-within {
     padding-top: 40px;
     font-weight: 500;
     text-align: center;
-    font-family: var(--font-heading);
+    font-family: var(--font-body);
     margin-bottom: 50px;
 }
 
@@ -2100,12 +2131,6 @@ div.wpforms-container-full .wpforms-form .wpforms-field-label-inline {
     #wpforms-26912 .wpforms-submit-container, #wpforms-27465 .wpforms-submit-container {
         width: 100%;
         padding: 0px 15px;
-    }
-}
-
-@media (max-width: 500px) {
-    .contactSectionLeftSide h2 {
-        font-size: 34px !important;
     }
 }
 
@@ -3325,7 +3350,7 @@ div.wpforms-container-full .wpforms-form .wpforms-field-label-inline {
 .codru-vote-button,
 .site-navbar .desktop-site-menu > .desktop-menu-cta > .codru-vote-button,
 .site-mobile-menu .site-nav-wrap .codru-vote-button {
-    background: #ff8a1f;
+    background: var(--codru-neon-orange);
     color: var(--button-text-color);
 }
 
@@ -4484,7 +4509,7 @@ a {
 
 .sib-form label, .sib-form p {
     color: #fff !important;
-    font-family: var(--font-heading);
+    font-family: var(--font-body);
     font-weight: 500;
 }
 
@@ -4493,7 +4518,7 @@ a {
 }
 
 .sib-form {
-    font-family: var(--font-heading) !important;
+    font-family: var(--font-body) !important;
     padding: 0px !important;
 }
 
@@ -4803,7 +4828,7 @@ a {
 
 .card-price {
     font-size: 36px;
-    color: var(--secondary-color);
+    color: var(--codru-neon-green);
     font-weight: 700;
 }
 
@@ -5352,7 +5377,7 @@ f.artistInnerContainer {
 
 .sib-form label, .sib-form p {
     color: #fff !important;
-    font-family: var(--font-heading);
+    font-family: var(--font-body);
     font-weight: 500;
 }
 
@@ -5361,7 +5386,7 @@ f.artistInnerContainer {
 }
 
 .sib-form {
-    font-family: var(--font-heading) !important;
+    font-family: var(--font-body) !important;
     padding: 0px !important;
 }
 
@@ -6286,4 +6311,371 @@ f.artistInnerContainer {
     max-width: none;
     user-select: none;
     -webkit-user-drag: none;
+}
+/* CODRU 7 homepage hero
+------------------------------------------------------- */
+/*
+ * Two layouts, by screen shape:
+ * - portrait (4:5 or narrower: phones, portrait tablets): exactly one screen tall, on pink: logo at the top, the
+ *   portrait cut full width in the middle, date, location and tickets at the bottom;
+ * - landscape (anything wider: desktops, near-square windows, landscape tablets and phones): the landscape cut
+ *   fills the hero, logo on the left and info on the right of the 7.
+ * The content may overlap the 7 on some screen shapes; that is accepted.
+ * js/hero.js uses the same 4:5 query to choose the video file.
+ */
+.codru7-hero {
+    position: relative;
+    margin-top: 80px;
+    overflow: hidden;
+    background: var(--codru-neon-pink);
+    color: #000;
+}
+
+.codru7-hero__media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--codru-neon-pink) url("assets/video/codru7-hero-landscape-poster.webp") center / cover no-repeat;
+}
+
+.codru7-hero__video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.codru7-hero__toggle {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.codru7-hero__toggle[hidden] {
+    display: none;
+}
+
+.codru7-hero__toggle:hover {
+    background: #000;
+}
+
+.codru7-hero__toggle svg {
+    width: 20px;
+    height: 20px;
+}
+
+.codru7-hero__toggle-play,
+.codru7-hero__toggle.is-paused .codru7-hero__toggle-pause {
+    display: none;
+}
+
+.codru7-hero__toggle.is-paused .codru7-hero__toggle-play {
+    display: block;
+}
+
+.codru7-hero__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    padding: 12px 20px 40px;
+    text-align: center;
+}
+
+.codru7-hero__logo {
+    width: min(80vw, 400px);
+    margin: 0;
+    line-height: 0;
+}
+
+.codru7-hero__logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.codru7-hero__info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.codru7-hero__date,
+.codru7-hero__location {
+    margin: 0;
+    padding: 0.45em 0.75em 0.4em;
+    border-radius: 8px;
+    background: #000;
+    font-size: clamp(18px, 5.4vw, 26px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.codru7-hero__date {
+    color: var(--codru-neon-green);
+}
+
+.codru7-hero__location {
+    color: #fff;
+}
+
+.codru7-hero__note {
+    max-width: 30ch;
+    margin: 6px 0 0;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+
+.codru7-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.codru7-hero__button {
+    display: inline-block;
+    padding: 14px 30px;
+    border-radius: 50px;
+    background: #000;
+    color: var(--codru-neon-green);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+.codru7-hero__button:hover,
+.codru7-hero__button:focus-visible {
+    background: #fff;
+    color: #000;
+    text-decoration: none;
+}
+
+.codru7-hero__button--secondary {
+    background: var(--codru-neon-orange);
+    color: #000;
+}
+
+.codru7-hero__logo,
+.codru7-hero__date,
+.codru7-hero__location,
+.codru7-hero__note,
+.codru7-hero__actions {
+    animation: codru7-hero-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.codru7-hero__logo { animation-delay: 0.15s; }
+.codru7-hero__date { animation-delay: 0.3s; }
+.codru7-hero__location { animation-delay: 0.4s; }
+.codru7-hero__note { animation-delay: 0.5s; }
+.codru7-hero__actions { animation-delay: 0.55s; }
+
+@keyframes codru7-hero-rise {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .codru7-hero__logo,
+    .codru7-hero__date,
+    .codru7-hero__location,
+    .codru7-hero__note,
+    .codru7-hero__actions {
+        animation: none;
+    }
+}
+
+/*
+ * Portrait screens: the hero is exactly the screen below the header. The logo sits at the top, the info at the
+ * bottom, and the video runs full width between them, centred. Where the video is taller than the room (short
+ * phones, tablets), its top and the tip of the 7 run behind the logo and the info, which sit above it.
+ * Keep the query in step with PORTRAIT_QUERY in js/hero.js.
+ */
+@media (max-aspect-ratio: 4/5) {
+    .codru7-hero {
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh - 80px);
+        height: calc(100svh - 80px);
+        min-height: 480px;
+    }
+
+    /* Lets the logo and the info sit above and below the video as items of the hero itself. */
+    .codru7-hero__content {
+        display: contents;
+    }
+
+    .codru7-hero__logo {
+        order: 1;
+        flex: none;
+        position: relative;
+        z-index: 2;
+        width: min(66vw, 300px);
+        margin: 0 auto;
+        padding-top: clamp(16px, 3.5svh, 32px);
+    }
+
+    .codru7-hero__media {
+        order: 2;
+        flex: 1 1 auto;
+        min-height: 0;
+        aspect-ratio: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: none;
+        container-type: size;
+    }
+
+    /*
+     * Full width, at 4:5, up to 125% of the room between the logo and the info: the 7 (the middle 80% of the
+     * frame) then overlaps them by at most an eighth of that room. Phones always get the full width.
+     * Its top and bottom fade into the pink; its sides too when it is narrower than the screen (below).
+     */
+    .codru7-hero__video {
+        position: relative;
+        inset: auto;
+        flex: none;
+        width: min(100cqw, 125cqh);
+        height: auto;
+        aspect-ratio: 4 / 5;
+        background: url("assets/video/codru7-hero-portrait-poster.webp") center / cover no-repeat;
+        /* The 7 spans about 10% to 90% of the frame's height: the fades stay outside it. */
+        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+        mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+    }
+
+    .codru7-hero__info {
+        order: 3;
+        flex: none;
+        position: relative;
+        z-index: 2;
+        padding: 0 20px clamp(20px, 4svh, 36px);
+    }
+
+    .codru7-hero__toggle {
+        right: 12px;
+        bottom: 12px;
+    }
+}
+
+/* When the room is wider than 5:4 the video stops short of the screen edges: fade its sides into the pink too. */
+@media (max-aspect-ratio: 4/5) {
+    @container (min-aspect-ratio: 5/4) {
+        .codru7-hero__video {
+            -webkit-mask-image:
+                linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent),
+                linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+            -webkit-mask-composite: source-in;
+            mask-image:
+                linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent),
+                linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+            mask-composite: intersect;
+        }
+    }
+}
+
+/* Landscape screens: the video fills the hero and the content sits either side of the 7. */
+@media (min-aspect-ratio: 801/1000) {
+    .codru7-hero {
+        /*
+         * The screen below the header. On squarer windows the video's sides are cropped, which only takes
+         * backdrop (the 7 spans the middle of the frame); the logo and info may then overlap the 7. Never shorter
+         * than 84% of 16:9, so at most 8% comes off the top and bottom and the 7 stays whole: on short screens
+         * (landscape phones, ultrawide monitors) the hero can run past the bottom of the screen instead.
+         */
+        height: max(47.25vw, calc(100vh - 80px));
+        height: max(47.25vw, calc(100svh - 80px));
+    }
+
+    .codru7-hero__media {
+        position: absolute;
+        inset: 0;
+        aspect-ratio: auto;
+    }
+
+    /* The 7 spans about 30% to 72% of the frame: the logo stays left of it and the info right of it. */
+    .codru7-hero__content {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        padding: 0 3.5vw;
+        text-align: right;
+        pointer-events: none;
+    }
+
+    .codru7-hero__content > * {
+        pointer-events: auto;
+    }
+
+    .codru7-hero__logo {
+        justify-self: start;
+        width: 24vw;
+        max-width: 480px;
+    }
+
+    .codru7-hero__info {
+        justify-self: end;
+        align-items: flex-end;
+        max-width: 24vw;
+    }
+
+    .codru7-hero__date,
+    .codru7-hero__location {
+        /* 1.75vw keeps the location label inside the 24vw column right of the 7 at every width. */
+        font-size: clamp(12px, 1.75vw, 32px);
+    }
+
+    .codru7-hero__note {
+        font-size: clamp(14px, 1.1vw, 20px);
+        text-align: right;
+    }
+
+    .codru7-hero__actions {
+        justify-content: flex-end;
+    }
+
+    .codru7-hero__button {
+        font-size: clamp(14px, 1.05vw, 18px);
+        padding: 0.9em 1.9em;
+    }
+
+    .codru7-hero__toggle {
+        right: 24px;
+        bottom: 24px;
+    }
 }

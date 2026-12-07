@@ -20,39 +20,61 @@ $ticket_section_title = get_field('section_title', 'options');
 $has_ticket_cards = !empty($live_display_tickets) || have_rows('ticket_cards_repeater', 'options');
 ?>
 
-<section class="relative mt-20 flex h-auto min-h-0 max-h-[1000px] w-full flex-col items-center justify-center gap-[25px] overflow-x-hidden overflow-y-hidden pt-10 pb-15 sm:h-[80vh] md:pt-25 md:pb-30">
-    <picture class="z-[9]">
-        <img class="z-[9] max-h-[40vh] w-full max-w-[300px] sm:max-w-[400px] xl:max-w-[500px]" src="<?php echo get_stylesheet_directory_uri(); ?>/images/codru-logo-header.png" alt="Hero Title">
-    </picture>
-    <div class="event-meta z-[9] flex flex-col items-center justify-center">
-            <div class="event-date rounded-lg bg-[#61d72f] px-3.5 py-2 text-lg font-extrabold leading-none tracking-[0.5px] text-[#0b1c25]">
-                27-29 AUGUST 2027
-            </div>
-            <div class="event-location mt-2 rounded-lg bg-[#61d72f] px-3.5 py-2 text-base md:text-lg font-extrabold leading-none tracking-[0.5px] text-[#0b1c25]">
-                PĂDUREA VERDE, TIMIȘOARA
+<?php
+$hero_video_uri = get_stylesheet_directory_uri() . '/assets/video/';
+$hero_video_version = '1';
+?>
+<section class="codru7-hero" aria-label="CODRU 7 Festival">
+    <div class="codru7-hero__media">
+        <?php
+        /*
+         * hero.js picks one source: the portrait cut on screens 4:5 or narrower, the landscape cut on the rest
+         * (the same query as in style.css), so only one file downloads. Until it plays, style.css shows the
+         * matching first frame as the background of .codru7-hero__media.
+         */
+        ?>
+        <video class="codru7-hero__video js-codru7-hero-video" muted loop playsinline preload="none" aria-hidden="true"
+            data-landscape-src="<?php echo esc_url($hero_video_uri . 'codru7-hero-landscape.mp4?v=' . $hero_video_version); ?>"
+            data-portrait-src="<?php echo esc_url($hero_video_uri . 'codru7-hero-portrait.mp4?v=' . $hero_video_version); ?>"></video>
+        <button type="button" class="codru7-hero__toggle js-codru7-hero-toggle" hidden
+            data-label-pause="<?php echo esc_attr(get_multilingual_text('Oprește animația', 'Pause animation', 'ro')); ?>"
+            data-label-play="<?php echo esc_attr(get_multilingual_text('Pornește animația', 'Play animation', 'ro')); ?>"
+            aria-label="<?php echo esc_attr(get_multilingual_text('Oprește animația', 'Pause animation', 'ro')); ?>">
+            <svg class="codru7-hero__toggle-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+            <svg class="codru7-hero__toggle-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+        </button>
+    </div>
+
+    <div class="codru7-hero__content">
+        <h1 class="codru7-hero__logo">
+            <img src="<?php echo esc_url(get_stylesheet_directory_uri() . '/images/codru7/codru7-logo-black.svg'); ?>" width="886" height="257" alt="CODRU 7 Festival">
+        </h1>
+
+        <div class="codru7-hero__info">
+            <p class="codru7-hero__date"><time datetime="2027-08-27">27–29 AUGUST 2027</time></p>
+            <p class="codru7-hero__location">PĂDUREA VERDE, TIMIȘOARA</p>
+
+            <?php if (codrufestival_is_efa_voting_open()) : ?>
+                <p class="codru7-hero__note">
+                    <?php echo esc_html(get_multilingual_text(
+                        'Votează CODRU la European Festival Awards 2026',
+                        'Vote for CODRU at the European Festival Awards 2026',
+                        'ro'
+                    )); ?>
+                </p>
+            <?php endif; ?>
+
+            <div class="codru7-hero__actions">
+                <a class="codru7-hero__button" href="https://bilete.codrufestival.ro/">
+                    <?php echo esc_html(get_multilingual_text('BILETE CODRU', 'CODRU TICKETS', 'ro')); ?>
+                </a>
+                <?php if (codrufestival_is_efa_voting_open()) : ?>
+                    <a class="codru7-hero__button codru7-hero__button--secondary" href="<?php echo esc_url(CODRUFESTIVAL_EFA_VOTING_URL); ?>" target="_blank" rel="noopener">
+                        <?php echo esc_html(get_multilingual_text('VOTEAZĂ CODRU', 'VOTE FOR CODRU', 'ro')); ?>
+                    </a>
+                <?php endif; ?>
             </div>
         </div>
-    <?php if (codrufestival_is_efa_voting_open()) : ?>
-        <p class="z-[4] mx-5 mb-0 mt-0 max-w-[760px] text-center text-lg font-extrabold uppercase leading-snug tracking-[0.5px] text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.6)] md:text-2xl">
-            <?php echo esc_html(get_multilingual_text(
-                'Votează CODRU la European Festival Awards 2026',
-                'Vote for CODRU at the European Festival Awards 2026',
-                'ro'
-            )); ?>
-        </p>
-    <?php endif; ?>
-    <div class="buttons-container z-[4] flex flex-col gap-2.5 sm:flex-row">
-        <a class="homepage-info-button codru-general-button z-[4]" href="https://bilete.codrufestival.ro/">
-            <?php echo get_multilingual_text('BILETE CODRU', 'CODRU TICKETS', 'ro'); ?>
-        </a>
-        <?php if (codrufestival_is_efa_voting_open()) : ?>
-            <a class="codru-general-button codru-vote-button z-[4]" href="<?php echo esc_url(CODRUFESTIVAL_EFA_VOTING_URL); ?>" target="_blank" rel="noopener">
-                <?php echo esc_html(get_multilingual_text('VOTEAZĂ CODRU', 'VOTE FOR CODRU', 'ro')); ?>
-            </a>
-        <?php endif; ?>
-    </div>
-    <div class="absolute left-0 top-0 z-[1] h-full w-full">
-        <img class="h-full w-full object-cover object-center" src="<?php echo get_stylesheet_directory_uri(); ?>/images/codru-hero-background.jpg" alt="Hero Banner">
     </div>
 </section>
 

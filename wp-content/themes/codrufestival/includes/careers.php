@@ -417,7 +417,7 @@ function codrufestival_careers_recipient(): string
  */
 function codrufestival_careers_email_html(WP_Post $job, array $applicant, array $answers): string
 {
-    $navy = '#071466';
+    $ink = '#0a0a0a';
     $green = '#67e816';
     $muted = '#6b7090';
     $text = '#1d2140';
@@ -430,13 +430,13 @@ function codrufestival_careers_email_html(WP_Post $job, array $applicant, array 
     };
 
     $links = array_map(
-        static fn(string $url): string => '<div style="padding:0 0 8px;"><a href="' . esc_url($url) . '" style="color:' . $navy . ';">' . esc_html($url) . '</a></div>',
+        static fn(string $url): string => '<div style="padding:0 0 8px;"><a href="' . esc_url($url) . '" style="color:' . $ink . ';">' . esc_html($url) . '</a></div>',
         $applicant['social_links']
     );
 
     $candidate = $row('Nume', '<strong>' . esc_html($applicant['name']) . '</strong>')
-        . $row('Email', '<a href="mailto:' . esc_attr($applicant['email']) . '" style="color:' . $navy . ';">' . esc_html($applicant['email']) . '</a>')
-        . $row('Telefon', '<a href="tel:' . esc_attr(preg_replace('/[^+\d]/', '', $applicant['phone'])) . '" style="color:' . $navy . ';">' . esc_html($applicant['phone']) . '</a>')
+        . $row('Email', '<a href="mailto:' . esc_attr($applicant['email']) . '" style="color:' . $ink . ';">' . esc_html($applicant['email']) . '</a>')
+        . $row('Telefon', '<a href="tel:' . esc_attr(preg_replace('/[^+\d]/', '', $applicant['phone'])) . '" style="color:' . $ink . ';">' . esc_html($applicant['phone']) . '</a>')
         . $row('Linkuri', implode('', $links))
         . $row('CV', 'Atașat la acest email');
 
@@ -448,7 +448,7 @@ function codrufestival_careers_email_html(WP_Post $job, array $applicant, array 
             : '<span style="color:' . $muted . ';font-style:italic;">Fără răspuns</span>';
 
         $answer_blocks .= '<div style="margin:0 0 14px;padding:14px 16px;background:#f4f5f9;border-left:4px solid ' . $green . ';">'
-            . '<p style="margin:0 0 6px;font-size:13px;font-weight:bold;color:' . $navy . ';">' . ($index + 1) . '. ' . esc_html($answer['label']) . '</p>'
+            . '<p style="margin:0 0 6px;font-size:13px;font-weight:bold;color:' . $ink . ';">' . ($index + 1) . '. ' . esc_html($answer['label']) . '</p>'
             . '<p style="margin:0;font-size:15px;line-height:1.55;color:' . $text . ';">' . $value . '</p>'
             . '</div>';
     }
@@ -459,7 +459,7 @@ function codrufestival_careers_email_html(WP_Post $job, array $applicant, array 
         . '<body style="margin:0;padding:0;background:#f4f5f9;font-family:Arial,Helvetica,sans-serif;color:' . $text . ';">'
         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f5f9;"><tr><td align="center" style="padding:24px 12px;">'
         . '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden;">'
-        . '<tr><td style="background:' . $navy . ';padding:24px 28px;">'
+        . '<tr><td style="background:' . $ink . ';padding:24px 28px;">'
         . '<p style="margin:0 0 6px;font-size:12px;font-weight:bold;letter-spacing:0.08em;text-transform:uppercase;color:' . $green . ';">Aplicare nouă</p>'
         . '<p style="margin:0;font-size:22px;font-weight:bold;color:#ffffff;">' . esc_html(get_the_title($job)) . '</p>'
         . '</td></tr>'

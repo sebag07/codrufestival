@@ -24,9 +24,13 @@ function codrufestival_theme_setup()
 
 add_action('after_setup_theme', 'codrufestival_theme_setup');
 
+// header.php prints the CODRU 7 favicon set. Drop the icon from Settings > General > Site Icon on the
+// front end, so an old icon left in the database never overrides it.
+remove_action('wp_head', 'wp_site_icon', 99);
+
 function my_theme_enqueue_styles()
 {
-    wp_enqueue_style('codrufestival-style', get_template_directory_uri() . '/style.css', array(), '166');
+    wp_enqueue_style('codrufestival-style', get_template_directory_uri() . '/style.css', array(), filemtime(get_template_directory() . '/style.css'));
     wp_enqueue_style('activities', get_template_directory_uri() . '/assets/css/activities.css');
     wp_enqueue_style('partners', get_template_directory_uri() . '/assets/css/partners.css');
     wp_enqueue_style('magnificPopupCss', get_template_directory_uri() . '/assets/css/magnific-popup.min.css');
@@ -47,6 +51,10 @@ function codrufestival_enqueue_scripts()
     wp_enqueue_script('isotope');
     wp_register_script('magnificPopup', get_template_directory_uri() . '/js/jquery.magnific-popup.min.js', array('jquery'), true);
     wp_enqueue_script('magnificPopup');
+
+    if (is_front_page()) {
+        wp_enqueue_script('codrufestival-hero', get_template_directory_uri() . '/js/hero.js', array(), filemtime(get_template_directory() . '/js/hero.js'), true);
+    }
 
     $react_islands_asset = get_template_directory() . '/assets/react-islands/dist/react-islands.js';
     if (file_exists($react_islands_asset)) {
@@ -1238,13 +1246,28 @@ if (defined('WP_CLI') && WP_CLI && class_exists('WP_CLI')) {
 }
 
 /**
- * Pages without a share image of their own (Yoast setting, featured image, …) fall back to the CODRU logo.
- * Runs after Yoast and any page-specific images, so it never adds a second image.
+ * Pages without a share image of their own (Yoast setting, featured image, …) fall back to the CODRU 7 share images:
+ * the 1200x630 landscape card first (Facebook, LinkedIn, X), then the 640x640 square one (WhatsApp, iMessage).
+ * Runs after Yoast and any page-specific images, so it never adds images to a page that has its own.
  */
 function codrufestival_default_share_image($images)
 {
     if (is_object($images) && method_exists($images, 'has_images') && !$images->has_images()) {
-        $images->add_image_by_url(get_template_directory_uri() . '/images/facebook-social-share.png');
+        $base = get_template_directory_uri() . '/images/codru7/';
+        $images->add_image(array(
+            'url'    => $base . 'codru7-social-share.png',
+            'width'  => 1200,
+            'height' => 630,
+            'type'   => 'image/png',
+            'alt'    => 'CODRU 7 Festival',
+        ));
+        $images->add_image(array(
+            'url'    => $base . 'codru7-social-share-square.png',
+            'width'  => 640,
+            'height' => 640,
+            'type'   => 'image/png',
+            'alt'    => 'CODRU 7 Festival',
+        ));
     }
 
     return $images;

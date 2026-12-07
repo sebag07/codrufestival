@@ -491,7 +491,7 @@ export function SpinWheelPopup({
                         dominantBaseline="middle"
                         fontSize="9"
                         fontWeight="700"
-                        fill="#071466"
+                        fill="#0a0a0a"
                         opacity="0.75"
                         transform={`rotate(${segment.midAngle}, ${segment.labelX}, ${segment.labelY})`}
                       >

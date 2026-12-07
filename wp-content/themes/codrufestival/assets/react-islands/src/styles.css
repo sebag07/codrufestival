@@ -7,7 +7,7 @@
 
 .codru-countdown-badge {
   align-items: center;
-  background: var(--main-color, #071466);
+  background: var(--main-color, #1a1a1a);
   border: 2px solid var(--button-color, #67e816);
   border-radius: 999px;
   color: #fff;
@@ -30,7 +30,7 @@
   align-items: center;
   background: #fff;
   border-radius: 24px;
-  color: var(--main-color, #071466);
+  color: var(--main-color, #1a1a1a);
   display: flex;
   gap: 24px;
   justify-content: space-between;
@@ -226,7 +226,7 @@ body.codru-expandable-card-open {
 }
 
 .codru-expandable-card__media::after {
-  background: linear-gradient(180deg, rgba(7, 20, 102, 0) 12%, rgba(7, 20, 102, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0) 12%, rgba(10, 10, 10, 0.92) 100%);
   content: '';
   inset: 0;
   position: absolute;
@@ -319,7 +319,7 @@ body.codru-expandable-card-open {
 .codru-expandable-card__panel {
   background: #fff;
   border-radius: 28px;
-  color: var(--main-color, #071466);
+  color: var(--main-color, #1a1a1a);
   display: flex;
   flex-direction: column;
   height: min(860px, calc(100vh - 48px));
@@ -351,13 +351,13 @@ body.codru-expandable-card-open {
 }
 
 .codru-expandable-card__close:focus-visible {
-  outline: 3px solid var(--main-color, #071466);
+  outline: 3px solid var(--main-color, #1a1a1a);
   outline-offset: 3px;
 }
 
 .codru-expandable-card__expanded-media {
   align-items: center;
-  background: var(--secondary-color, #12139b);
+  background: var(--secondary-color, #0a0a0a);
   display: flex;
   flex: 0 0 auto;
   height: min(330px, 42vh);
@@ -369,7 +369,7 @@ body.codru-expandable-card-open {
 }
 
 .codru-expandable-card__expanded-media::after {
-  background: linear-gradient(180deg, rgba(7, 20, 102, 0) 22%, rgba(7, 20, 102, 0.84) 100%);
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0) 22%, rgba(10, 10, 10, 0.84) 100%);
   content: '';
   inset: 0;
   pointer-events: none;
@@ -439,7 +439,7 @@ body.codru-expandable-card-open {
 }
 
 .codru-artist-expandable-cards__details {
-  color: rgba(7, 20, 102, 0.84);
+  color: rgba(10, 10, 10, 0.84);
   font-size: 17px;
   line-height: 1.65;
   margin: 0;
@@ -454,9 +454,9 @@ body.codru-expandable-card-open {
 }
 
 .codru-artist-expandable-cards__social-link {
-  border: 1px solid rgba(7, 20, 102, 0.18);
+  border: 1px solid rgba(10, 10, 10, 0.18);
   border-radius: 999px;
-  color: var(--main-color, #071466);
+  color: var(--main-color, #1a1a1a);
   display: inline-flex;
   font-size: 13px;
   font-weight: 800;
@@ -492,15 +492,24 @@ body.codru-expandable-card-open {
   text-decoration: none;
 }
 
+/*
+ * Values: neon poster tiles butted together, black text on CODRU 7 colours, like the share images.
+ * Hover flips a tile to black with its colour as the text.
+ */
 .codru-brand-culture-cards,
 .codru-brand-culture-cards * {
   box-sizing: border-box;
 }
 
+/* Rounded as one block, 20px like the ticket and plantation cards; the tiles inside stay square and touching. */
 .codru-brand-culture-cards {
+  border-radius: 20px;
   display: grid;
-  gap: 24px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  overflow: hidden;
+  padding: 0;
 }
 
 .codru-brand-culture-cards__empty {
@@ -509,78 +518,73 @@ body.codru-expandable-card-open {
 }
 
 .codru-brand-culture-card {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(238, 245, 255, 0.94));
-  border: 2px solid rgba(103, 232, 22, 0.24);
-  border-radius: 28px;
-  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.2);
-  color: var(--main-color, #071466);
+  --codru-value-accent: var(--codru-neon-green, #67ea17);
+  background: var(--codru-value-accent);
+  color: #000;
   display: flex;
   flex-direction: column;
-  min-height: 100%;
-  overflow: hidden;
-  position: relative;
+  min-height: 420px;
+  padding: 28px 28px 32px;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-.codru-brand-culture-card::before {
-  background: var(--button-color, #67e816);
-  content: '';
-  height: 6px;
-  left: 0;
-  position: absolute;
-  right: 0;
-  top: 0;
+.codru-brand-culture-card--pink {
+  --codru-value-accent: var(--codru-neon-pink, #f3459a);
 }
 
-.codru-brand-culture-card__media {
-  align-items: center;
-  background: radial-gradient(circle at center, rgba(103, 232, 22, 0.22), rgba(7, 20, 102, 0.08));
+.codru-brand-culture-card--yellow {
+  --codru-value-accent: var(--codru-neon-yellow, #fff80c);
+}
+
+.codru-brand-culture-card--orange {
+  --codru-value-accent: var(--codru-neon-orange, #ff8a1f);
+}
+
+.codru-brand-culture-card__top {
+  align-items: flex-start;
   display: flex;
-  justify-content: center;
-  min-height: 180px;
-  padding: 34px 34px 18px;
-}
-
-.codru-brand-culture-card__media img {
-  height: auto;
-  max-height: 128px;
-  max-width: 190px;
-  object-fit: contain;
-  width: auto;
-}
-
-.codru-brand-culture-card__content {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  padding: 28px;
-  text-align: center;
-}
-
-.codru-brand-culture-card__keywords {
-  color: #076708;
-  font-size: 13px;
-  font-weight: 900;
+  font-family: var(--font-body, 'Oswald', sans-serif);
+  font-size: 14px;
+  font-weight: 700;
+  gap: 12px;
+  justify-content: space-between;
   letter-spacing: 0.08em;
-  line-height: 1.35;
-  margin: 0 0 12px;
+  line-height: 1.3;
   text-transform: uppercase;
 }
 
-.codru-brand-culture-card h3 {
-  color: var(--main-color, #071466);
-  font-size: clamp(26px, 3vw, 36px);
-  font-style: italic;
-  font-weight: 900;
-  line-height: 0.95;
-  margin: 0 0 18px;
+.codru-brand-culture-cards .codru-brand-culture-card__keywords {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  margin: 0;
+  max-width: 65%;
+  padding: 0;
+  text-align: right;
 }
 
-.codru-brand-culture-card__description {
-  color: rgba(7, 20, 102, 0.82);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.6;
-  margin-top: 0;
+/* margin-top: auto keeps the name and description at the bottom, so the names line up across a row. */
+.codru-brand-culture-card h3 {
+  color: inherit;
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 900;
+  line-height: 0.95;
+  margin: auto 0 16px;
+  padding-top: 56px;
+  text-transform: uppercase;
+}
+
+.codru-brand-culture-card__description,
+.codru-brand-culture-cards .codru-brand-culture-card__description p {
+  color: inherit;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.codru-brand-culture-cards .codru-brand-culture-card__description p {
+  margin: 0 0 0.8em;
 }
 
 .codru-brand-culture-card__description > :first-child {
@@ -589,6 +593,13 @@ body.codru-expandable-card-open {
 
 .codru-brand-culture-card__description > :last-child {
   margin-bottom: 0;
+}
+
+@media (hover: hover) {
+  .codru-brand-culture-card:hover {
+    background: #000;
+    color: var(--codru-value-accent);
+  }
 }
 
 @media (max-width: 767px) {
@@ -631,22 +642,28 @@ body.codru-expandable-card-open {
   }
 }
 
+/* Values tiles: one column below 768px, where two columns leave tiles too narrow for the wide names. */
+@media (max-width: 767px) {
+  .codru-brand-culture-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .codru-brand-culture-card {
+    min-height: 0;
+  }
+
+  .codru-brand-culture-card h3 {
+    padding-top: 40px;
+  }
+}
+
 @media (max-width: 575px) {
   .codru-artist-expandable-cards {
     grid-template-columns: 1fr;
   }
 
-  .codru-brand-culture-cards {
-    grid-template-columns: 1fr;
-  }
-
-  .codru-brand-culture-card__media {
-    min-height: 150px;
-    padding: 30px 24px 12px;
-  }
-
-  .codru-brand-culture-card__content {
-    padding: 24px;
+  .codru-brand-culture-card {
+    padding: 24px 22px 28px;
   }
 
   .codru-expandable-card__overlay {
@@ -685,15 +702,15 @@ body.codru-spin-wheel-open {
 }
 
 .codru-spin-wheel {
-  --codru-spin-bg-0: var(--main-color, #071466);
-  --codru-spin-bg-1: var(--secondary-color, #12139b);
+  --codru-spin-bg-0: var(--main-color, #1a1a1a);
+  --codru-spin-bg-1: var(--secondary-color, #0a0a0a);
   --codru-spin-lime: var(--button-color, #67e816);
   --codru-spin-white: #fff;
   --codru-spin-ink: #000;
   box-sizing: border-box;
   color: var(--codru-spin-white);
   display: flex;
-  font-family: var(--font-heading, 'Science Gothic', sans-serif);
+  font-family: var(--font-body, 'Oswald', sans-serif);
   font-optical-sizing: auto;
   inset: 0;
   isolation: isolate;
@@ -832,7 +849,7 @@ body.codru-spin-wheel-open {
 .codru-spin-wheel__badge {
   background: #61d72f;
   border-radius: 8px;
-  color: #0b1c25;
+  color: #0a0a0a;
   font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.5px;
@@ -916,7 +933,7 @@ body.codru-spin-wheel-open {
 .codru-spin-wheel__wheel {
   border-radius: 50%;
   box-shadow:
-    0 0 0 6px rgba(7, 20, 102, 0.92),
+    0 0 0 6px rgba(10, 10, 10, 0.92),
     0 0 40px rgba(103, 232, 22, 0.35),
     inset 0 0 30px rgba(0, 0, 0, 0.5);
   height: 100%;
@@ -938,19 +955,19 @@ body.codru-spin-wheel-open {
 }
 
 .codru-spin-wheel svg text {
-  font-family: var(--font-heading, 'Science Gothic', sans-serif);
+  font-family: var(--font-body, 'Oswald', sans-serif);
   font-style: italic;
 }
 
 .codru-spin-wheel__seg-label {
-  fill: #071466;
+  fill: #1a1a1a;
   font-family: inherit;
   font-weight: 800;
 }
 
 .codru-spin-wheel__hub {
   align-items: center;
-  background: radial-gradient(circle at 35% 30%, #12139b, #071466 75%);
+  background: radial-gradient(circle at 35% 30%, #2a2a2a, #0a0a0a 75%);
   border: 2px solid rgba(103, 232, 22, 0.55);
   border-radius: 50%;
   box-shadow: 0 0 20px rgba(103, 232, 22, 0.45), inset 0 0 12px rgba(0, 0, 0, 0.6);
@@ -1818,24 +1835,24 @@ body.codru-gallery-lightbox-open {
 /* shadcn/ui scope. Tailwind preflight is off, so the resets the components rely on live here. */
 .codru-ui {
   --background: 0 0% 100%;
-  --foreground: 232 87% 21%;
+  --foreground: 0 0% 4%;
   --card: 0 0% 100%;
-  --card-foreground: 232 87% 21%;
+  --card-foreground: 0 0% 4%;
   --popover: 0 0% 100%;
-  --popover-foreground: 232 87% 21%;
+  --popover-foreground: 0 0% 4%;
   --primary: 97 83% 50%;
   --primary-foreground: 0 0% 0%;
-  --secondary: 225 40% 95%;
-  --secondary-foreground: 232 87% 21%;
-  --muted: 225 40% 95%;
-  --muted-foreground: 230 20% 40%;
-  --accent: 225 40% 95%;
-  --accent-foreground: 232 87% 21%;
+  --secondary: 0 0% 95%;
+  --secondary-foreground: 0 0% 4%;
+  --muted: 0 0% 95%;
+  --muted-foreground: 0 0% 38%;
+  --accent: 0 0% 95%;
+  --accent-foreground: 0 0% 4%;
   --destructive: 0 72% 42%;
   --destructive-foreground: 0 0% 100%;
-  --border: 228 25% 85%;
-  --input: 228 22% 72%;
-  --ring: 232 87% 21%;
+  --border: 0 0% 85%;
+  --input: 0 0% 72%;
+  --ring: 0 0% 4%;
   color: hsl(var(--foreground));
 }
 
@@ -1938,7 +1955,7 @@ body[data-scroll-locked] {
 
 /* shadcn Choice Card (FieldLabel wrapping Field), selected in the brand green. */
 .codru-ui .codru-ui__choices .codru-choice-card {
-  --foreground: 232 87% 21%;
+  --foreground: 0 0% 4%;
   background: #fff;
   border: 1px solid #fff;
   border-radius: 8px;
@@ -1988,7 +2005,7 @@ body[data-scroll-locked] {
 }
 
 .codru-ui .codru-segment {
-  color: var(--main-color, #071466);
+  color: var(--main-color, #1a1a1a);
   cursor: pointer;
   font-size: 15px;
   font-weight: 600;
@@ -2002,7 +2019,7 @@ body[data-scroll-locked] {
 }
 
 .codru-ui .codru-segment + .codru-segment {
-  border-left: 1px solid hsl(228 25% 85%);
+  border-left: 1px solid hsl(0 0% 85%);
 }
 
 .codru-ui .codru-segment:hover {
@@ -2034,11 +2051,11 @@ body[data-scroll-locked] {
 /* Matches the ticket cards. Fields stay solid white, so they don't blur into the card. */
 .codru-job-form {
   --foreground: 0 0% 100%;
-  --muted-foreground: 228 45% 85%;
+  --muted-foreground: 0 0% 80%;
   --destructive: 0 100% 82%;
   --input: 0 0% 100%;
   --ring: 97 83% 50%;
-  background: var(--main-color, #071466);
+  background: var(--main-color, #1a1a1a);
   border-radius: 20px;
   padding: 32px;
 }
@@ -2047,7 +2064,7 @@ body[data-scroll-locked] {
 .codru-job-form textarea,
 .codru-job-form [role='combobox'] {
   background-color: #fff !important; /* Beats Bootstrap's .bg-transparent !important. */
-  color: var(--main-color, #071466);
+  color: var(--main-color, #1a1a1a);
 }
 
 .codru-job-form [role='combobox'][data-placeholder] {
@@ -2480,7 +2497,7 @@ body[data-scroll-locked] {
 
 /* The homepage section sits on the dark background, so its cards take the lighter page blue. */
 .codru-plantations--home .codru-plantation-card__link {
-  background-color: var(--secondary-color, #12139b);
+  background-color: var(--secondary-color, #0a0a0a);
 }
 
 /* Photo-less editions: the plain logo on the card's own colour, so the card stays one solid panel. */
@@ -2494,7 +2511,7 @@ body[data-scroll-locked] {
 
 /* Outside a card (the homepage feature) it needs a colour of its own. */
 .codru-plantations-latest__cover .codru-plantation-placeholder {
-  background-color: var(--secondary-color, #12139b);
+  background-color: var(--secondary-color, #0a0a0a);
 }
 
 .codru-plantations .codru-plantation-placeholder img {
@@ -2595,7 +2612,7 @@ body[data-scroll-locked] {
 
 /* Solid panel matching the ticket cards (.card-inner in style.css). */
 .codru-plantation-card__link {
-  background-color: var(--main-color, #071466);
+  background-color: var(--main-color, #1a1a1a);
   border-radius: 20px;
   color: inherit;
   display: flex;
@@ -2635,7 +2652,7 @@ body[data-scroll-locked] {
 .codru-plantation-card__badge {
   background: #61d72f;
   border-radius: 8px;
-  color: #0b1c25;
+  color: #0a0a0a;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.5px;
