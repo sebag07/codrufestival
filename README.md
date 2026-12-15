@@ -118,6 +118,18 @@ After adding or changing Tailwind classes in PHP or React, rebuild locally and c
 
 For CPanel, either point the domain document root at this repository root or deploy the contents of this repository directly into `public_html`.
 
+### Automatic deploys
+
+**Every push to `master` goes live within about a minute.** Keep unfinished work on a branch.
+
+A cPanel cron job runs `scripts/deploy.sh` every minute. When `origin/master` has new commits, the script fast-forwards `public_html` and clears the LiteSpeed cache. It writes to `/home/codrufestival/deploy.log`, only when it deploys or fails.
+
+WordPress core and plugins are updated on the server, so some files there differ from this repository. If a commit touches one of those files, git refuses the whole update, the site stays as it was and the log names the file. Fix the conflict and push again. To retry the same commit, delete `/home/codrufestival/.codru-deploy/failed`.
+
+To pause deploys, delete the cron job in cPanel. **Git Version Control > Update from Remote** still works by hand.
+
+### Building and requirements
+
 Before deploying theme changes, run locally:
 
 ```bash
