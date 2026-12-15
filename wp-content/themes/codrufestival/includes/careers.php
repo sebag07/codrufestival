@@ -402,9 +402,13 @@ function codrufestival_careers_cv_error($file): ?string
     return empty($check['ext']) ? 'invalidFileType' : null;
 }
 
+/**
+ * One address for every language. get_field() would look for a separate English option, which is never
+ * saved, and English applications would go to the site admin.
+ */
 function codrufestival_careers_recipient(): string
 {
-    $recipient = function_exists('get_field') ? sanitize_email((string) get_field('careers_recipient_email', 'options')) : '';
+    $recipient = sanitize_email((string) get_option('options_careers_recipient_email'));
 
     return $recipient !== '' ? $recipient : (string) get_option('admin_email');
 }
