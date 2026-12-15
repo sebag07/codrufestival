@@ -169,6 +169,7 @@ function codrufestival_careers_job_meta(int $job_id): array
     }
 
     return array_values(array_filter(array(
+        trim((string) get_field('job_focus', $job_id)),
         trim((string) get_field('job_location', $job_id)),
         trim((string) get_field('job_employment_type', $job_id)),
     )));
@@ -278,7 +279,7 @@ function codrufestival_careers_form_props(int $job_id): array
             ),
             'privacyLabel' => get_multilingual_text('Politicii de confidențialitate', 'Privacy Policy'),
             'consentAfter' => '.',
-            'submitLabel' => get_multilingual_text('Trimite aplicația', 'Submit application'),
+            'submitLabel' => 'Plant your seed',
             'submittingLabel' => get_multilingual_text('Se trimite…', 'Sending…'),
             'successTitle' => get_multilingual_text('Mulțumim!', 'Thank you!'),
             'successText' => get_multilingual_text(

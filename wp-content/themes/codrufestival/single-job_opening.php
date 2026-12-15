@@ -7,8 +7,9 @@ while (have_posts()) :
 
     $job_id = get_the_ID();
     $departments = get_the_terms($job_id, CODRUFESTIVAL_JOB_DEPARTMENT_TAXONOMY);
+    $has_focus = function_exists('get_field') && trim((string) get_field('job_focus', $job_id)) !== '';
     $job_meta = array_merge(
-        is_array($departments) ? wp_list_pluck($departments, 'name') : array(),
+        is_array($departments) && !$has_focus ? wp_list_pluck($departments, 'name') : array(),
         codrufestival_careers_job_meta($job_id)
     );
     ?>
@@ -16,7 +17,8 @@ while (have_posts()) :
     <div class="codru-careers">
         <div class="codru-careers__wrap">
             <a class="codru-careers__back" href="<?php echo esc_url(codrufestival_careers_page_url()); ?>">
-                ← <?php echo esc_html(get_multilingual_text('Toate pozițiile', 'All openings')); ?>
+                <svg class="codru-careers__back-icon" viewBox="4 4 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                <span><?php echo esc_html(get_multilingual_text('Toate pozițiile', 'All openings')); ?></span>
             </a>
 
             <header class="codru-careers__intro">

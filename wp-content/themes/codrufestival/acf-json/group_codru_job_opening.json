@@ -3,6 +3,14 @@
     "title": "Job Details",
     "fields": [
         {
+            "key": "field_codru_job_focus",
+            "label": "Focus areas",
+            "name": "job_focus",
+            "type": "text",
+            "instructions": "Shown next to the job title, e.g. Content · Social Media · Campaigns. On the job page it replaces the department name.",
+            "wpml_cf_preferences": 2
+        },
+        {
             "key": "field_codru_job_location",
             "label": "Location",
             "name": "job_location",
@@ -122,5 +130,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1794211200
+    "modified": 1797292800
 }

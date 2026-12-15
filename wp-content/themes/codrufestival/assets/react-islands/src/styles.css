@@ -2137,8 +2137,6 @@ body[data-scroll-locked] {
 }
 
 .codru-careers__lede {
-  font-size: 18px;
-  line-height: 1.6;
   margin-top: 20px;
 }
 
@@ -2227,7 +2225,10 @@ body[data-scroll-locked] {
 .codru-careers__job-arrow {
   color: var(--button-color, #67e816);
   flex-shrink: 0;
-  font-size: 22px;
+  height: 18px;
+  position: relative;
+  top: 1px;
+  width: 18px;
 }
 
 .codru-careers__empty {
@@ -2236,11 +2237,29 @@ body[data-scroll-locked] {
 }
 
 .codru-careers__back {
+  align-items: center;
   color: #fff;
-  display: inline-block;
-  font-size: 15px;
+  display: inline-flex;
+  font-size: 16px;
+  gap: 8px;
+  letter-spacing: 0.02em;
+  line-height: 1;
   margin-bottom: 24px;
   text-decoration: none;
+}
+
+/* Oswald sits low in its line box, so centring the boxes leaves the arrow 1px too high. */
+.codru-careers__back-icon {
+  flex-shrink: 0;
+  height: 16px;
+  position: relative;
+  top: 1px;
+  transition: transform 0.15s ease;
+  width: 16px;
+}
+
+.codru-careers__back:hover .codru-careers__back-icon {
+  transform: translateX(-3px);
 }
 
 .codru-careers__back:hover {
@@ -2251,12 +2270,29 @@ body[data-scroll-locked] {
   margin-bottom: 56px;
 }
 
+/* Oswald is condensed and the theme sets p to weight 300, so long text needs more size, weight and spacing. */
+.codru-careers__lede p,
 .codru-careers__description,
 .codru-careers__description p,
 .codru-careers__description li {
   color: #fff;
-  font-size: 17px;
-  line-height: 1.65;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+
+.codru-careers__lede p,
+.codru-careers__description :is(p, ul, ol) {
+  max-width: 680px;
+}
+
+.codru-careers__description p {
+  margin-bottom: 20px;
+}
+
+.codru-careers__description li + li {
+  margin-top: 10px;
 }
 
 .codru-careers__description a {
@@ -2267,7 +2303,7 @@ body[data-scroll-locked] {
 .codru-careers__description h3 {
   color: #fff;
   font-weight: 700;
-  margin: 32px 0 12px;
+  margin: 48px 0 16px;
 }
 
 .codru-careers__apply {

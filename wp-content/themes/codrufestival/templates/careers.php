@@ -4,6 +4,7 @@
  */
 
 $departments = codrufestival_careers_openings_by_department();
+$show_departments = count($departments) > 1;
 
 get_header();
 ?>
@@ -18,9 +19,16 @@ get_header();
         </header>
 
         <?php if ($departments) : ?>
+            <?php if ($show_departments) : ?>
+                <h2 class="codru-careers__department-title">Open Seeds</h2>
+            <?php endif; ?>
             <?php foreach ($departments as $department) : ?>
                 <section class="codru-careers__department">
-                    <h2 class="codru-careers__department-title"><?php echo esc_html($department['name']); ?></h2>
+                    <?php if ($show_departments) : ?>
+                        <h3 class="codru-careers__department-title"><?php echo esc_html($department['name']); ?></h3>
+                    <?php else : ?>
+                        <h2 class="codru-careers__department-title">Open Seeds</h2>
+                    <?php endif; ?>
                     <ul class="codru-careers__jobs">
                         <?php foreach ($department['jobs'] as $job) : ?>
                             <?php $job_meta = codrufestival_careers_job_meta($job->ID); ?>
@@ -32,7 +40,7 @@ get_header();
                                             <span class="codru-careers__job-meta"><?php echo esc_html(implode(' · ', $job_meta)); ?></span>
                                         <?php endif; ?>
                                     </span>
-                                    <span class="codru-careers__job-arrow" aria-hidden="true">→</span>
+                                    <svg class="codru-careers__job-arrow" viewBox="4 4 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                                 </a>
                             </li>
                         <?php endforeach; ?>

@@ -66,8 +66,8 @@ Keep `node_modules/` uncommitted.
 
 Jobs live under **Jobs** in wp-admin, grouped by **Jobs > Departments**. To move a job to another department, change it on the job or through Quick Edit. To close a job, unpublish it.
 
-- Each job has a location, an employment type and its own application questions (ACF, `acf-json/group_codru_job_opening.json`). Jobs and departments are translated with WPML, and a job only appears in a language once it has a translation there.
-- The listing is a normal page using the **Careers** template. Create it once per environment, plus its English translation. Job URLs are `/cariere/<job>/`.
+- Each job has focus areas, a location, an employment type and its own application questions (ACF, `acf-json/group_codru_job_opening.json`). Jobs and departments are translated with WPML, and a job only appears in a language once it has a translation there.
+- The listing is a normal page using the **Careers** template. Department headings only show when jobs from more than one department are open. Create it once per environment, plus its English translation. Job URLs are `/cariere/<job>/`.
 - Every application asks for name, email, phone, up to 5 social links and a CV, and each job adds its own questions (2-3 about experience).
 - Applications are emailed with `wp_mail()`, which Post SMTP handles, to the address in **Options > Careers**. The CV is attached to the email and is not stored on the server.
 - The code is in `includes/careers.php`, `templates/careers.php` and `single-job_opening.php`.
