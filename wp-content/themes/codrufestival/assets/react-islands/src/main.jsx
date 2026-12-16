@@ -7,6 +7,7 @@ import { CountdownBadge } from './components/CountdownBadge.jsx';
 import { NewsletterSignupTeaser } from './components/NewsletterSignupTeaser.jsx';
 import { SpinWheelPopup } from './components/SpinWheelPopup.jsx';
 import { FestivalGallery } from './components/FestivalGallery.jsx';
+import { FestivalReel } from './components/FestivalReel.jsx';
 import { YouthInstallations } from './components/YouthInstallations.jsx';
 import './styles.css';
 
@@ -15,6 +16,7 @@ const registry = {
   BrandCultureCards,
   CountdownBadge,
   FestivalGallery,
+  FestivalReel,
   NewsletterSignupTeaser,
   SpinWheelPopup,
   YouthInstallations,

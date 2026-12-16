@@ -3,32 +3,7 @@
  * Template Name: Gallery
  */
 
-$gallery_images = array();
-$photos = function_exists('get_field') ? get_field('festival_photos') : null;
-
-if (is_array($photos)) {
-    foreach ($photos as $photo) {
-        if (!is_array($photo) || empty($photo['url'])) {
-            continue;
-        }
-
-        $sizes = isset($photo['sizes']) && is_array($photo['sizes']) ? $photo['sizes'] : array();
-        $thumb = '';
-
-        foreach (array('large', '1536x1536', 'medium_large', 'medium') as $size) {
-            if (!empty($sizes[$size]) && $sizes[$size] !== $photo['url']) {
-                $thumb = $sizes[$size];
-                break;
-            }
-        }
-
-        $gallery_images[] = array(
-            'src' => $thumb ? $thumb : $photo['url'],
-            'full' => $photo['url'],
-            'alt' => !empty($photo['alt']) ? $photo['alt'] : get_the_title(),
-        );
-    }
-}
+$gallery_images = codrufestival_gallery_photos((int) get_queried_object_id());
 
 get_header();
 ?>

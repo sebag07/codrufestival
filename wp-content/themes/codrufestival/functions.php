@@ -7,6 +7,7 @@ require_once get_template_directory() . '/includes/ticket-live-data.php';
 require get_template_directory() . '/includes/spin-wheel.php';
 require get_template_directory() . '/includes/careers.php';
 require get_template_directory() . '/includes/plantations.php';
+require get_template_directory() . '/includes/festival-gallery.php';
 
 function codrufestival_theme_setup()
 {

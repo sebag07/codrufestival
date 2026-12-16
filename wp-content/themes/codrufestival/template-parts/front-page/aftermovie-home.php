@@ -222,52 +222,7 @@ if ($display_lineup_section) {
 
 <?php endif; ?>
 
-<section id="homepage-about-volunteer" style="overflow-x:hidden;" class="dark-background">
-    <div class="sectionPadding container homepage-info-section">
-        <div class="row pt-5 pb-5 even">
-            <div class="col-md-6 align-items-start order-md-0 order-1 justify-content-center d-flex flex-column homepage-info-container">
-                <h2 class="homepage-info-title mb-4">
-                    <?php echo esc_html(get_multilingual_text(
-                        'CODRU, festivalul care plantează în România.',
-                        'CODRU, the festival that plants trees in Romania.',
-                        'ro'
-                    )); ?>
-                </h2>
-                <div class="homepage-info-content mb-4">
-                    <p><?php echo esc_html(get_multilingual_text(
-                        'Fiecare bilet cumpărat înseamnă un copac plantat și un pas înainte pentru un viitor mai verde.',
-                        'Every ticket purchased means a tree planted and a step toward a greener future.',
-                        'ro'
-                    )); ?></p>
-                    <p><?php echo esc_html(get_multilingual_text(
-                        'Prin muzică, artă, proiecte de regenerare urbană și dedicate comunității, transformăm energia unui festival într-o mișcare care crește pe tot parcursul anului.',
-                        'Through music, art, urban regeneration and community projects, we turn festival energy into a movement that grows all year round.',
-                        'ro'
-                    )); ?></p>
-                    <p><?php echo esc_html(get_multilingual_text(
-                        'Suntem oameni care cred în puterea culturii de a inspira și de a construi.',
-                        'We are people who believe in the power of culture to inspire and build.',
-                        'ro'
-                    )); ?></p>
-                </div>
-                <?php get_template_part('template-parts/plantations/stats', null, array('compact' => true)); ?>
-                <a class="homepage-info-button codru-general-button" href="<?php echo esc_url(codrufestival_plantations_archive_url()); ?>">
-                    <?php echo esc_html(get_multilingual_text('Vezi edițiile de plantare', 'See all planting editions', 'ro')); ?>
-                </a>
-            </div>
-            <div class="homepage-info-section-image-container col-md-6 my-md-auto p-relative z-1 mb-5">
-                <img
-                    class="homepage-info-section-image w-100"
-                    src="<?php echo esc_url(get_stylesheet_directory_uri() . '/images/homepage/despre-codru-square.jpeg'); ?>"
-                    alt="<?php echo esc_attr(get_multilingual_text('CODRU Festival - plantare de copaci', 'CODRU Festival - tree planting', 'ro')); ?>"
-                >
-                <div class="homepage-info-section-image-underlay" style="background-color:#61d72f"></div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<?php get_template_part('template-parts/front-page/plantare-codru'); ?>
+<?php get_template_part('template-parts/front-page/festival-reel'); ?>
 
 <?php
 wp_reset_postdata();
@@ -352,6 +307,8 @@ $post_id = get_the_ID(); // Get current post ID
         </div>
     </div>
 </section>
+
+<?php get_template_part('template-parts/front-page/plantare-card'); ?>
 
 <section id="partnersAnchor">
     <div class="container-fluid sectionPadding">

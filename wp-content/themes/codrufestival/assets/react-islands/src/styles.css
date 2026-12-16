@@ -1729,13 +1729,24 @@ body.codru-gallery-lightbox-open {
 }
 
 .codru-festival-gallery__lightbox {
+  background: transparent;
+  border: 0;
+  height: 100%;
   inset: 0;
+  margin: 0;
+  max-height: none;
+  max-width: none;
+  padding: 0;
   position: fixed;
-  z-index: 1200;
+  width: 100%;
+}
+
+.codru-festival-gallery__lightbox::backdrop {
+  background: transparent;
 }
 
 .codru-festival-gallery__lightbox-backdrop {
-  background: rgba(4, 10, 40, 0.88);
+  background: rgba(0, 0, 0, 0.9);
   border: 0;
   inset: 0;
   position: absolute;
@@ -1766,22 +1777,47 @@ body.codru-gallery-lightbox-open {
   object-fit: contain;
 }
 
+.codru-festival-gallery__lightbox-video {
+  max-width: 1280px;
+  pointer-events: auto;
+  text-align: center;
+  width: min(100%, calc((100vh - 170px) * 16 / 9));
+}
+
+.codru-festival-gallery__lightbox-video iframe {
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 0;
+  display: block;
+  height: auto;
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+.codru-festival-gallery__lightbox-video a {
+  color: var(--codru-neon-yellow);
+  font-size: 16px;
+  text-underline-offset: 4px;
+}
+
+/* Yellow moves or plays, pink closes; the strip's arrows and play button use the same yellow. */
 .codru-festival-gallery__lightbox-close,
 .codru-festival-gallery__lightbox-nav {
   align-items: center;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--codru-neon-yellow);
+  border: 0;
   border-radius: 999px;
-  color: #fff;
+  color: #0a0a0a;
   cursor: pointer;
   display: inline-flex;
   justify-content: center;
   line-height: 0;
   padding: 0;
+  transition: background-color 0.2s ease;
 }
 
 .codru-festival-gallery__lightbox-close {
-  font-size: 28px;
+  background: var(--codru-neon-pink);
   height: 44px;
   position: absolute;
   right: 20px;
@@ -1796,6 +1832,12 @@ body.codru-gallery-lightbox-open {
   width: 52px;
 }
 
+.codru-festival-gallery__lightbox-close:hover,
+.codru-festival-gallery__lightbox-nav:hover {
+  background: #fff;
+}
+
+.codru-festival-gallery__lightbox-close svg,
 .codru-festival-gallery__lightbox-nav svg {
   display: block;
   height: 22px;
@@ -1829,6 +1871,409 @@ body.codru-gallery-lightbox-open {
 
   .codru-festival-gallery__lightbox-figure {
     max-width: calc(100vw - 32px);
+  }
+}
+
+/* Homepage: aftermovie and festival photos in a draggable bento strip. */
+
+.codru-reel-section {
+  padding: 88px 0 96px;
+}
+
+/* React renders the strip in the browser, so hold its height to keep the page from jumping. */
+.codru-reel-island {
+  --reel-height: clamp(440px, 68vh, 640px);
+  --reel-gap: 10px;
+  --reel-unit: calc((var(--reel-height) - var(--reel-gap)) / 2);
+  --reel-inset: max(20px, calc((100vw - 1296px) / 2));
+  min-height: calc(var(--reel-height) + 96px);
+}
+
+.codru-reel__head {
+  align-items: end;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  padding: 0 var(--reel-inset);
+}
+
+.codru-reel__title {
+  color: #fff;
+  font-size: clamp(28px, 3.6vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.codru-reel__arrows {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.codru-reel__arrows button {
+  align-items: center;
+  background: var(--codru-neon-yellow);
+  border: 0;
+  border-radius: 50%;
+  color: #0a0a0a;
+  display: flex;
+  height: 52px;
+  justify-content: center;
+  padding: 0;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+  width: 52px;
+}
+
+.codru-reel__arrows button:hover {
+  background: #fff;
+}
+
+.codru-reel__arrows button:disabled {
+  background: var(--codru-neon-yellow);
+  opacity: 0.25;
+}
+
+.codru-reel__arrows svg {
+  height: 24px;
+  width: 24px;
+}
+
+.codru-reel__track {
+  cursor: grab;
+  display: flex;
+  gap: var(--reel-gap);
+  height: var(--reel-height);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  padding: 0 var(--reel-inset);
+  scrollbar-width: none;
+  user-select: none;
+}
+
+.codru-reel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.codru-reel__track.is-dragging,
+.codru-reel__track.is-dragging * {
+  cursor: grabbing;
+}
+
+.codru-reel__film,
+.codru-reel__tile {
+  background: #1a1a1a;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  display: block;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  position: relative;
+  width: 100%;
+}
+
+.codru-reel__film img,
+.codru-reel__tile img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.codru-reel__film:focus-visible,
+.codru-reel__tile:focus-visible,
+.codru-reel__more:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: -4px;
+}
+
+.codru-reel__film {
+  aspect-ratio: 3 / 2;
+  flex: none;
+  width: auto;
+}
+
+.codru-reel__film::after {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent 45%);
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.codru-reel__play {
+  align-items: center;
+  background: var(--codru-neon-yellow);
+  border-radius: 50%;
+  color: #0a0a0a;
+  display: flex;
+  height: clamp(88px, 10vw, 136px);
+  justify-content: center;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  width: clamp(88px, 10vw, 136px);
+  z-index: 1;
+}
+
+.codru-reel__play svg {
+  height: 50%;
+  width: 50%;
+}
+
+.codru-reel__film:hover .codru-reel__play {
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+.codru-reel__film-label {
+  align-items: baseline;
+  bottom: 24px;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  left: 28px;
+  position: absolute;
+  right: 28px;
+  text-align: left;
+  z-index: 1;
+}
+
+.codru-reel__film-name {
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.codru-reel__film-time {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.codru-reel__block {
+  display: grid;
+  flex: none;
+  gap: var(--reel-gap);
+  grid-template-rows: repeat(2, var(--reel-unit));
+}
+
+.codru-reel__block.is-tall,
+.codru-reel__block.is-stack {
+  grid-template-columns: calc(var(--reel-unit) * 1.5);
+}
+
+.codru-reel__block.is-full {
+  grid-template-columns: calc(var(--reel-height) * 1.5);
+}
+
+.codru-reel__block.is-tall > *,
+.codru-reel__block.is-full > * {
+  grid-row: span 2;
+}
+
+.codru-reel__block.is-wide-top,
+.codru-reel__block.is-wide-bottom {
+  grid-template-columns: repeat(2, var(--reel-unit));
+}
+
+.codru-reel__block.is-wide-top > :first-child,
+.codru-reel__block.is-wide-bottom > :last-child {
+  grid-column: span 2;
+}
+
+.codru-reel__tile:not(.has-shape) img {
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.codru-reel__tile:not(.has-shape):hover img {
+  transform: scale(1.04);
+}
+
+/* Photos cut like the CODRU lettering. On hover the cut opens up to the whole photo. */
+.codru-reel__tile.on-green { background: var(--codru-neon-green); }
+.codru-reel__tile.on-pink { background: var(--codru-neon-pink); }
+.codru-reel__tile.on-yellow { background: var(--codru-neon-yellow); }
+.codru-reel__tile.on-orange { background: var(--codru-neon-orange); }
+
+.codru-reel__tile.has-shape img {
+  transition: border-radius 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Lengths, not percentages or pills, so every corner eases to zero at the same pace. */
+.codru-reel__tile.is-o img { border-radius: calc(var(--reel-unit) / 2); }
+.codru-reel__tile.is-d img { border-radius: 0 calc(var(--reel-unit) / 2) calc(var(--reel-unit) / 2) 0; }
+.codru-reel__tile.is-u img { border-radius: 0 0 calc(var(--reel-unit) * 0.75) calc(var(--reel-unit) * 0.75); }
+.codru-reel__tile.is-leaf img { border-radius: calc(var(--reel-unit) * 0.75) 0; }
+
+.codru-reel__tile.has-shape:hover img {
+  border-radius: 0;
+}
+
+.codru-reel__more,
+.codru-reel__more:visited {
+  align-items: flex-start;
+  background: var(--codru-neon-green);
+  color: #0a0a0a;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-stretch: var(--font-display-stretch);
+  font-weight: 800;
+  justify-content: space-between;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  padding: 28px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+  width: calc(var(--reel-unit) * 1.35);
+}
+
+.codru-reel__more:hover {
+  background: #fff;
+  color: #0a0a0a;
+}
+
+.codru-reel__more svg {
+  align-self: flex-end;
+  height: 72px;
+  width: 72px;
+}
+
+@media (max-width: 767px) {
+  .codru-reel-section {
+    padding: 56px 0 64px;
+  }
+
+  .codru-reel-island {
+    --reel-height: clamp(380px, 58vh, 460px);
+    --reel-gap: 8px;
+  }
+
+  .codru-reel__head {
+    margin-bottom: 20px;
+  }
+
+  /* Swiping replaces the arrows. */
+  .codru-reel__arrows {
+    display: none;
+  }
+
+  /* Leaves the next photo peeking in, which shows that the strip moves. */
+  .codru-reel__film {
+    aspect-ratio: auto;
+    width: calc(100vw - 72px);
+  }
+
+  .codru-reel__film-label {
+    bottom: 18px;
+    left: 18px;
+    right: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .codru-reel__play,
+  .codru-reel__tile img {
+    transition: none !important;
+  }
+}
+
+/* Homepage: the small card that leads to /plantari/. */
+
+.codru-plantare-teaser {
+  padding: 72px 0 48px;
+}
+
+.codru-plantare-teaser__card,
+.codru-plantare-teaser__card:visited {
+  align-items: center;
+  background: var(--codru-neon-green);
+  border-radius: 20px;
+  color: #0a0a0a;
+  display: flex;
+  gap: 32px;
+  overflow: hidden;
+  padding-right: 32px;
+  text-decoration: none;
+}
+
+.codru-plantare-teaser__card:hover {
+  color: #0a0a0a;
+}
+
+.codru-plantare-teaser__image {
+  align-self: stretch;
+  border-radius: 0 80px 80px 0;
+  flex: none;
+  height: 160px;
+  object-fit: cover;
+  width: 240px;
+}
+
+.codru-plantare-teaser__copy {
+  display: grid;
+  flex: 1;
+  gap: 8px;
+  padding: 20px 0;
+}
+
+.codru-plantare-teaser__title {
+  font-family: var(--font-display);
+  font-size: clamp(19px, 1.9vw, 26px);
+  font-stretch: var(--font-display-stretch);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.codru-plantare-teaser__text {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.codru-plantare-teaser__button {
+  background: #0a0a0a;
+  border-radius: 999px;
+  color: #fff;
+  flex: none;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 12px 24px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.codru-plantare-teaser__card:hover .codru-plantare-teaser__button {
+  background: #fff;
+  color: #0a0a0a;
+}
+
+@media (max-width: 767px) {
+  .codru-plantare-teaser {
+    padding: 48px 0 16px;
+  }
+
+  .codru-plantare-teaser__card {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+    padding: 0 20px 24px;
+  }
+
+  .codru-plantare-teaser__image {
+    margin-left: -20px;
+    width: 200px;
+    height: 120px;
   }
 }
 
@@ -2334,7 +2779,7 @@ body[data-scroll-locked] {
   }
 }
 
-/* Plantare CODRU: homepage section, /plantari/ archive and single edition pages. */
+/* Plantare CODRU: /plantari/ archive and single edition pages. */
 
 .codru-plantations {
   color: #fff;
@@ -2342,10 +2787,6 @@ body[data-scroll-locked] {
   overflow-x: hidden;
   overflow-x: clip;
   padding: 140px 0 80px;
-}
-
-.codru-plantations--home {
-  padding: 0;
 }
 
 .codru-plantations p,
@@ -2392,19 +2833,6 @@ body[data-scroll-locked] {
   letter-spacing: -0.02em;
   line-height: 1.1;
   margin: 0 0 24px;
-}
-
-.codru-plantations__section-head {
-  align-items: baseline;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  justify-content: space-between;
-  margin-bottom: 24px;
-}
-
-.codru-plantations__section-head .codru-plantations__section-title {
-  margin: 0;
 }
 
 .codru-plantations__editions {
@@ -2496,16 +2924,7 @@ body[data-scroll-locked] {
   line-height: 1.4;
 }
 
-.codru-plantations-latest__title a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.codru-plantations-latest__title a:hover {
-  text-decoration: underline;
-}
-
-/* Figures inside the homepage "CODRU, festivalul care plantează" block. */
+/* Figures beside the archive intro. */
 .codru-plantations-stats--compact {
   gap: 24px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2522,20 +2941,6 @@ body[data-scroll-locked] {
   font-size: 14px;
 }
 
-/* The homepage section continues the block above it, so it starts with the latest edition. */
-.codru-plantations--home .codru-plantations-latest {
-  margin-top: 0;
-}
-
-.codru-plantations--home > .sectionPadding {
-  padding-top: 0;
-}
-
-/* The homepage section sits on the dark background, so its cards take the lighter page blue. */
-.codru-plantations--home .codru-plantation-card__link {
-  background-color: var(--secondary-color, #0a0a0a);
-}
-
 /* Photo-less editions: the plain logo on the card's own colour, so the card stays one solid panel. */
 .codru-plantation-placeholder {
   align-items: center;
@@ -2545,93 +2950,12 @@ body[data-scroll-locked] {
   width: 100%;
 }
 
-/* Outside a card (the homepage feature) it needs a colour of its own. */
-.codru-plantations-latest__cover .codru-plantation-placeholder {
-  background-color: var(--secondary-color, #0a0a0a);
-}
-
 .codru-plantations .codru-plantation-placeholder img {
   aspect-ratio: auto;
   height: auto;
   max-width: 52%;
   object-fit: contain;
   width: 52%;
-}
-
-/* Latest edition (homepage) */
-
-.codru-plantations-latest {
-  align-items: start;
-  display: grid;
-  gap: 32px 56px;
-  grid-template-columns: minmax(0, 1fr);
-  margin-top: 72px;
-}
-
-.codru-plantations-latest__cover {
-  border-radius: 20px;
-  display: block;
-  overflow: hidden;
-}
-
-.codru-plantations-latest__cover img {
-  aspect-ratio: 4 / 3;
-  display: block;
-  height: auto;
-  object-fit: cover;
-  transition: transform 0.6s ease;
-  width: 100%;
-}
-
-.codru-plantations-latest__cover:hover img {
-  transform: scale(1.03);
-}
-
-.codru-plantations-latest__thumbs {
-  display: grid;
-  gap: 12px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 12px;
-}
-
-.codru-plantations-latest__thumbs a {
-  border-radius: 12px;
-  display: block;
-  overflow: hidden;
-}
-
-.codru-plantations-latest__thumbs img {
-  aspect-ratio: 1;
-  display: block;
-  height: auto;
-  object-fit: cover;
-  width: 100%;
-}
-
-.codru-plantations-latest__title {
-  font-size: clamp(30px, 4vw, 48px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
-  margin: 0 0 12px;
-}
-
-.codru-plantations p.codru-plantations-latest__headline {
-  color: #fff;
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.4;
-  margin: 0 0 20px;
-}
-
-.codru-plantations-latest__content {
-  font-size: 17px;
-  line-height: 1.7;
-  margin-bottom: 28px;
-}
-
-.codru-plantations-latest__content p {
-  margin: 0 0 14px;
 }
 
 /* Edition cards */
@@ -2845,10 +3169,6 @@ body[data-scroll-locked] {
 }
 
 @media (min-width: 1100px) {
-  .codru-plantations-latest {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  }
-
   .codru-plantations__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -2861,13 +3181,8 @@ body[data-scroll-locked] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .codru-plantations-latest__cover img,
   .codru-plantation-card__button {
     transition: none;
-  }
-
-  .codru-plantations-latest__cover:hover img {
-    transform: none;
   }
 }
 

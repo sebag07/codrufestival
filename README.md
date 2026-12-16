@@ -24,6 +24,8 @@ Currently registered islands:
 - `ArtistExpandableCards`
 - `BrandCultureCards`
 - `CountdownBadge`
+- `FestivalGallery`
+- `FestivalReel`
 - `NewsletterSignupTeaser`
 
 ## Install And Build
@@ -61,6 +63,10 @@ wp-content/themes/codrufestival/assets/react-islands/dist/careers-form.js
 ```
 
 Keep `node_modules/` uncommitted.
+
+## Homepage Aftermovie And Photos
+
+The homepage strip (`template-parts/front-page/festival-reel.php`, `FestivalReel`) shows the latest aftermovie and 16 photos from the **Gallery** page. For a new edition, change the YouTube ID, duration and poster in that template, and `CODRUFESTIVAL_REEL_PHOTOS` in `includes/festival-gallery.php`. Photos are matched by file name, in the order the layout needs. One that is missing from the gallery is replaced by another gallery photo.
 
 ## Careers
 
