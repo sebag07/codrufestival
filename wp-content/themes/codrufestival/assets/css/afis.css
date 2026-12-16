@@ -5,7 +5,7 @@
  * - Titles and short texts sit straight on the artwork, in black. Its darkest spot still gives black 5.6:1 contrast.
  * - Cards are one solid neon colour with black text, a black button and a thick black outline: the artwork has the
  *   same neon colours, so without the outline a yellow card vanishes on a yellow patch.
- * - Long texts (rules, FAQ, schedule) are white on black panels.
+ * - Long texts (rules, schedule) are white on black panels.
  * - Buttons are black with neon text on colour, and neon with black text on black.
  *
  * The artwork is a still image, without the 7 and with its halftone dots smoothed out, and stays in place while the
@@ -131,12 +131,6 @@
     }
 }
 
-.afis .faq .row {
-    margin-right: 0;
-    margin-left: 0;
-}
-
-.afis .faq .sidebarContainer,
 .afis .info-wrap .categoriesContainer,
 .afis .singlePostContainer h1 {
     padding-right: 0;
@@ -212,7 +206,6 @@
     .sectionTitle h1,
     .termsPage > h1,
     .faqTitle,
-    .sidebar h2,
     h1.info-title,
     .singlePostContainer h1,
     .main_title,
@@ -391,7 +384,6 @@
 
 .afis :is(
     .termsPage > div,
-    .accordion,
     .info-content,
     .singlePostInnerContent,
     .entry-content,
@@ -801,6 +793,252 @@
 .afis .quintessence-container .codru-general-button {
     background: var(--codru-neon-green);
     color: #000;
+}
+
+/* ---------- FAQ: one panel, a neon block per category ---------- */
+
+.afis .intrebari {
+    padding: 40px 0 48px;
+}
+
+.afis .faqTitle {
+    font-size: min(8.4vw, max(40px, min(4vw, 60px))) !important; /* style.css caps heading sizes with !important */
+    line-height: 1.05;
+    text-wrap: balance;
+}
+
+/* One colour per category. Yellow comes last: the contact ticket below is yellow. */
+.intrebari__bloc { --culoare: var(--codru-neon-pink); }
+.intrebari__bloc:nth-child(4n + 2) { --culoare: var(--codru-neon-green); }
+.intrebari__bloc:nth-child(4n + 3) { --culoare: var(--codru-neon-orange); }
+.intrebari__bloc:nth-child(4n + 4) { --culoare: var(--codru-neon-yellow); }
+
+.intrebari__intrebare {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.intrebari__intrebare button {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0;
+    padding: 18px 24px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-family: var(--font-body);
+    font-size: 22px;
+    font-stretch: normal;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+/* Plus when closed, minus when open. */
+.intrebari__semn {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background:
+        linear-gradient(var(--semn) 0 0) center / 16px 3px no-repeat,
+        linear-gradient(var(--semn) 0 0) center / 3px 16px no-repeat,
+        var(--fond);
+    --semn: var(--culoare);
+    --fond: #000;
+    transition: transform 0.15s ease-out;
+}
+
+.intrebari button[aria-expanded="true"] .intrebari__semn {
+    --semn: #000;
+    --fond: var(--culoare);
+    background-size: 16px 3px, 3px 0, auto;
+}
+
+/* Two degrees do not show on a box this small. */
+.intrebari__intrebare button:is(:hover, :focus-visible) .intrebari__semn {
+    transform: rotate(-8deg) scale(1.1);
+}
+
+/* Closed answers have no height and, through visibility, no place in the tab order. */
+.intrebari__raspuns {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 0.2s ease-out, visibility 0.2s;
+}
+
+.intrebari__raspuns > div {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.intrebari__intrebare:has([aria-expanded="true"]) + .intrebari__raspuns {
+    grid-template-rows: 1fr;
+    visibility: visible;
+}
+
+.intrebari__continut {
+    max-width: 75ch;
+    padding: 0 24px 24px;
+    font-size: 18px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Answers carry wrappers and styles from the editor and from pasted text. */
+.intrebari__continut :is(div, p, li, span, a, strong, b) {
+    color: inherit;
+    font-size: inherit;
+}
+
+.intrebari__continut div {
+    display: block;
+}
+
+.intrebari__continut :is(p, li) {
+    font-weight: 400;
+}
+
+.intrebari__continut :is(p, ul, ol) {
+    margin: 0 0 12px;
+}
+
+.intrebari__continut :last-child {
+    margin-bottom: 0;
+}
+
+.intrebari__continut a {
+    color: var(--culoare);
+    text-decoration: underline !important; /* style.css removes it from every link */
+    text-underline-offset: 3px;
+}
+
+.intrebari__continut a:hover {
+    color: #fff;
+}
+
+.intrebari__continut a:focus-visible {
+    outline-color: var(--culoare) !important;
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* The black background shows through the gaps as the lines between blocks and questions, like the values panel. */
+.intrebari__blocuri,
+.intrebari__bloc,
+.intrebari__lista {
+    display: grid;
+    gap: 4px;
+}
+
+.intrebari__blocuri {
+    border: var(--afis-linie);
+    border-radius: var(--afis-raza);
+    background: #000;
+    overflow: hidden;
+    overflow: clip; /* hidden, for older browsers, stops the sticky category names */
+}
+
+.intrebari__cap {
+    padding: 22px 24px 20px;
+    background: var(--culoare);
+}
+
+.intrebari__categorie {
+    margin: 0;
+    color: #000;
+    font-size: 24px !important;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.intrebari__item {
+    background: var(--culoare);
+    color: #000;
+    transition: background-color 0.15s;
+}
+
+.intrebari__item:has([aria-expanded="true"]) {
+    background: #000;
+    color: #fff;
+}
+
+.intrebari__intrebare button[aria-expanded="true"] {
+    color: var(--culoare);
+}
+
+/* Inside the question: the panel clips a ring around it. !important because style.css makes every ring green. */
+.intrebari__intrebare button:focus-visible {
+    outline-color: currentColor !important;
+    outline-offset: -8px;
+    border-radius: 14px;
+}
+
+@media (min-width: 992px) {
+    .intrebari__bloc:has(.intrebari__cap) {
+        grid-template-columns: 4fr 8fr;
+    }
+
+    .intrebari__cap {
+        padding: 18px 24px 18px 40px; /* its left edge is the contact ticket's */
+    }
+
+    .intrebari__categorie {
+        position: sticky;
+        top: 122px;
+        margin-top: calc((36px - 1.1em) / 2); /* level with the first question, which is as tall as its 36px sign */
+        font-size: clamp(22px, 2.2vw, 30px) !important;
+    }
+
+    .intrebari--una .intrebari__intrebare button,
+    .intrebari--una .intrebari__continut {
+        padding-left: 40px;
+    }
+}
+
+@media (max-width: 767px) {
+    .intrebari__intrebare button {
+        gap: 16px;
+        padding: 14px 16px 14px 20px;
+        font-size: 19px;
+    }
+
+    .intrebari__cap {
+        padding: 18px 20px 16px;
+    }
+
+    .intrebari__categorie {
+        font-size: 20px !important;
+    }
+
+    .intrebari__continut {
+        padding: 0 20px 20px;
+        font-size: 17px;
+    }
+}
+
+/* Touch screens keep the hover look after a tap. */
+@media (hover: hover) {
+    .intrebari__item:has(button[aria-expanded="false"]:hover) {
+        background: #fff;
+    }
+
+    .intrebari__item button[aria-expanded="false"]:hover .intrebari__semn {
+        --semn: #fff;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intrebari :is(.intrebari__raspuns, .intrebari__semn, .intrebari__item) {
+        transition: none;
+    }
 }
 
 /* ---------- Contact, newsletter, footer ---------- */
@@ -1471,17 +1709,12 @@ ul.codru-footer__legal {
         font-size: 5.3vw !important;
     }
 
-    .afis .accordionTitleContainer .accordionTitle {
-        max-width: none;
-    }
-
     .afis #thank-you-socials {
         gap: 16px;
     }
 
     /* Long links and words wrap inside the panel on the narrowest phones. */
-    .afis .termsPage > div,
-    .afis .accordion-button {
+    .afis .termsPage > div {
         overflow-wrap: anywhere;
     }
 
@@ -1494,7 +1727,6 @@ ul.codru-footer__legal {
 
     .afis :is(
         .termsPage > div,
-        .accordion,
         .info-content,
         .singlePostInnerContent,
         .entry-content,
