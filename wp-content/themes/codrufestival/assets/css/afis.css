@@ -301,13 +301,15 @@
     display: inline-block;
 }
 
-/* Every button tilts on hover and keyboard focus, like the footer links. */
+/* Every button tilts on hover and keyboard focus, like the footer links. The id in "#contact" gives the whole list the
+   weight that beats style.css's slower transition on the contact button. */
 .afis :is(
     .codru-general-button,
     .codru7-hero__button,
     .heroButtonMenu,
-    .wpforms-submit,
+    #contact .wpforms-submit,
     .sib-form-block__button,
+    .codru-job-form button:not([role], [data-slot='attachment-trigger']),
     .card-button a,
     .button404,
     .thank-you-button,
@@ -324,7 +326,8 @@
     .heroButtonMenu,
     .button404,
     .thank-you-button,
-    .info-cta
+    .info-cta,
+    .codru-job-form button:not([type='submit'], [role], [data-slot='attachment-trigger'])
 ):is(:hover, :focus-visible),
 .afis .codru-plantare-teaser__card:is(:hover, :focus-visible) .codru-plantare-teaser__button {
     transform: rotate(-2deg) scale(1.04);
@@ -336,8 +339,26 @@
     transform: rotate(-1.2deg) scale(1.02);
 }
 
+/* On the ticket's stub the two are small, so they tilt like the rest. */
+@media (min-width: 992px) {
+    .afis :is(#contact .wpforms-submit, #newsletter .sib-form-block__button):is(:hover, :focus-visible) {
+        transform: rotate(-2deg) scale(1.04);
+    }
+}
+
+/* As wide as the page: half a degree already moves its ends by 5px. */
+.afis .codru-job-form button[type='submit']:is(:hover, :focus-visible) {
+    transform: rotate(-0.5deg) scale(1.005);
+}
+
+@media (max-width: 767px) {
+    .afis .codru-job-form button[type='submit']:is(:hover, :focus-visible) {
+        transform: rotate(-1.2deg) scale(1.02);
+    }
+}
+
 /* They turn white on hover, which needs an outline to stand out on the artwork. */
-.afis :is(.wpforms-submit, .sib-form-block__button, .codru-general-button, .button404, .thank-you-button):hover {
+.afis :is(.wpforms-submit, .sib-form-block__button, .codru-general-button, .button404, .thank-you-button, .codru-job-form button[type='submit']):hover {
     box-shadow: 0 0 0 2px #000 !important;
 }
 
@@ -346,8 +367,9 @@
         .codru-general-button,
         .codru7-hero__button,
         .heroButtonMenu,
-        .wpforms-submit,
+        #contact .wpforms-submit,
         .sib-form-block__button,
+        .codru-job-form button:not([role], [data-slot='attachment-trigger']),
         .card-button a,
         .button404,
         .thank-you-button,
@@ -617,6 +639,12 @@
     background: none;
 }
 
+/* The text runs the full width of the page, like the form under it. */
+.afis .codru-careers__lede p,
+.afis .codru-careers__description :is(p, ul, ol) {
+    max-width: none;
+}
+
 .afis .codru-careers__description a {
     text-decoration: underline;
 }
@@ -711,8 +739,20 @@
     color: #000;
 }
 
-/* "Add another link" */
-.afis .codru-job-form button.justify-self-start:hover {
+/* The X that removes a link: its label on hover is a square as tall as the field beside it. */
+.afis .codru-job-form input[type='url'] + button {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--afis-raza-camp);
+    color: #000;
+}
+
+/* "Add another link" and both kinds of X turn into black labels, like the footer links. */
+.afis .codru-job-form button.justify-self-start {
+    border-radius: 8px;
+}
+
+.afis .codru-job-form :is(button.justify-self-start, input[type='url'] + button, [data-slot='attachment-action']):is(:hover, :focus-visible) {
     background: #000;
     color: var(--codru-neon-yellow) !important;
 }
