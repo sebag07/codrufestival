@@ -6,8 +6,11 @@
  * Each variant is the body class culori-N plus assets/css/culori/culori-N.css, loaded only with that parameter.
  * Without it the homepage is unchanged.
  *
- * Once a variant is chosen: move its stylesheet into style.css, then delete this file, its require in functions.php,
- * assets/css/culori/ and the images/codru7/culori/ files the chosen variant does not use.
+ * The client chose 1 with the cards and buttons of 3. That is now the look of the whole site, in assets/css/afis.css,
+ * and the variants stay only for comparison. To remove them: delete this file, its require and the
+ * codrufestival_culori_variant() checks in functions.php, header.php and footer.php (with the old footer rows there),
+ * assets/css/culori/ and
+ * images/codru7/culori/sapte-afis.webp. afis.css uses the other two images in that folder.
  */
 
 /** The variant asked for in the URL, or 0 for the normal page. */

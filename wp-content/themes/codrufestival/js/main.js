@@ -56,6 +56,9 @@ document.addEventListener('keydown', function (e) {
   }
 }, true);
 
+// Safari on iPhone applies :active, the pressed look in assets/css/meniu.css, only if the page listens for touches.
+document.addEventListener('touchstart', function () {}, { passive: true });
+
 jQuery(function () {
 
     var bindSiteMenuToggle = function () {

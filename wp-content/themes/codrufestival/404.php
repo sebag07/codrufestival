@@ -8,7 +8,7 @@
             <div style="min-height:60vh"
                  class="heroContentDiv col-xl-12 col-lg-12 col-md-12 col-12 align-items-center justify-content-center p-0">
                 <div>
-                    <h1 style="font-size:120px;margin-bottom:30px;color:#fff">
+                    <h1 style="font-size:120px;margin-bottom:30px">
                         4
                         <img style="max-height:100px"
                             src="/wp-content/themes/codrufestival/images/404.png"

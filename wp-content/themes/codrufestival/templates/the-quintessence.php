@@ -453,6 +453,7 @@
     bottom: 0;
     background: radial-gradient(circle at 50% 50%, rgba(0, 255, 136, 0.1) 0%, transparent 70%);
     animation: pulse 4s infinite ease-in-out;
+    pointer-events: none; /* it covers the ticket button */
 }
 
 @keyframes pulse {

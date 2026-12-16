@@ -144,7 +144,7 @@
                                                 </div>
                                             </div>
 
-                                            <label class="entry__error entry__error--primary" style="font-size:16px; text-align:left;color:red !important;border-radius:3px; border-color:#ff4949;">
+                                            <label class="entry__error entry__error--primary" style="font-size:16px; text-align:left;color:red;border-radius:3px; border-color:#ff4949;">
                                             </label>
                                             <label class="entry__specification" style="font-size:12px; text-align:left;color:#8390A4; text-align:left">
                                                 <?php echo esc_html(get_multilingual_text(
@@ -156,7 +156,7 @@
                                     </div>
                                 </div>
                                 <div style="padding: 8px 0;">
-                                    <div class="sib-optin sib-form-block">
+                                    <div class="sib-optin sib-form-block" data-required="true">
                                         <div class="form__entry entry_mcq">
                                             <div class="form__label-row ">
                                                 <div class="entry__choice">
@@ -229,6 +229,8 @@
                 <!-- START - We recommend to place the below code in footer or bottom of your website html  -->
                 <script>
                     var AUTOHIDE = Boolean(1);
+                    var REQUIRED_ERROR_MESSAGE = <?php echo wp_json_encode(get_multilingual_text('Acest câmp este obligatoriu.', 'This field is required.')) ?>;
+                    var EMAIL_INVALID_MESSAGE = <?php echo wp_json_encode(get_multilingual_text('Introdu o adresă de email validă.', 'Enter a valid email address.')) ?>;
                 </script>
 
                 <!-- END - We recommend to place the above code in footer or bottom of your website html  -->
@@ -238,6 +240,9 @@
 
         </section>
 
+        <?php if (!codrufestival_culori_variant()) : ?>
+            <?php get_template_part('template-parts/site-footer'); ?>
+        <?php else : ?>
         <div class="row m-auto justify-content-center">
             <div class="footerLeftLogo col-lg-2 col-md-12 col-12 d-flex">
                 <img class="footer-logo footer-logo-codru" src="/wp-content/themes/codrufestival/images/codru-logo-header.png" alt="CODRU Festival Logo">
@@ -286,6 +291,7 @@
             <div class="col-lg-2 col-md-12 col-12 d-flex">
             </div>
         </div>
+        <?php endif; ?>
     </div>
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>

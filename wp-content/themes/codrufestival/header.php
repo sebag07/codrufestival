@@ -159,7 +159,7 @@
 
 </head>
 
-<body <?php post_class(); ?>>
+<body <?php post_class(codrufestival_culori_variant() ? '' : 'afis'); ?>>
 
     <!--
 <div class="headerHalfCircle">
@@ -178,18 +178,22 @@
                 <?php
 
                 $mobile_menu = get_menu_with_children("Codru2023MobileMenu");
-                $url = 'http://' . $_SERVER['SERVER_NAME'] . $_SERVER['REQUEST_URI'];
+                $current_path = untrailingslashit((string) wp_parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
+                // Menu links are full addresses or bare paths, so only the paths are compared.
+                $aria_current = function ($url) use ($current_path) {
+                    return untrailingslashit((string) wp_parse_url($url, PHP_URL_PATH)) === $current_path ? " aria-current='page'" : '';
+                };
                 foreach ($mobile_menu as $item) {
                     if (isset($item->child_items)) {
-                        echo "<li class='has-children'><a href='$item->url' class='nav-link'>$item->title</a>
+                        echo "<li class='has-children'><a href='$item->url' class='nav-link'" . $aria_current($item->url) . ">$item->title</a>
                   <ul class='dropdown arrow-top'>";
                         foreach ($item->child_items as $child_item) {
-                            echo "<li><a href='$child_item->url' class='nav-link'>$child_item->title</a></li>";
+                            echo "<li><a href='$child_item->url' class='nav-link'" . $aria_current($child_item->url) . ">$child_item->title</a></li>";
                         }
                         echo "</ul>
                   </li>";
                     } else {
-                        echo "<li><a href='$item->url' class='nav-link'>$item->title</a></li>";
+                        echo "<li><a href='$item->url' class='nav-link'" . $aria_current($item->url) . ">$item->title</a></li>";
                     }
                 }
                 ?>

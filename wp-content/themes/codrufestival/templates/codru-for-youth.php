@@ -120,23 +120,25 @@ get_header();
             <?php if (!empty($youth_intro['lede'])) : ?>
                 <p class="codru-youth-page__lede"><?php echo esc_html($youth_intro['lede']); ?></p>
             <?php endif; ?>
-            <?php if (!empty($youth_intro['body'])) : ?>
-                <div class="codru-youth-page__body">
-                    <?php foreach ($youth_intro['body'] as $paragraph) : ?>
-                        <p><?php echo esc_html($paragraph); ?></p>
-                    <?php endforeach; ?>
-                </div>
-            <?php endif; ?>
-            <?php if (!empty($youth_intro['coordinators'])) : ?>
-                <div class="codru-youth-page__coordinators">
-                    <p class="codru-youth-page__coordinators-label"><?php echo esc_html($youth_intro['coordinators_label']); ?></p>
-                    <ul>
-                        <?php foreach ($youth_intro['coordinators'] as $coordinator) : ?>
-                            <li><?php echo esc_html($coordinator); ?></li>
+            <div class="codru-youth-page__text">
+                <?php if (!empty($youth_intro['body'])) : ?>
+                    <div class="codru-youth-page__body">
+                        <?php foreach ($youth_intro['body'] as $paragraph) : ?>
+                            <p><?php echo esc_html($paragraph); ?></p>
                         <?php endforeach; ?>
-                    </ul>
-                </div>
-            <?php endif; ?>
+                    </div>
+                <?php endif; ?>
+                <?php if (!empty($youth_intro['coordinators'])) : ?>
+                    <div class="codru-youth-page__coordinators">
+                        <p class="codru-youth-page__coordinators-label"><?php echo esc_html($youth_intro['coordinators_label']); ?></p>
+                        <ul>
+                            <?php foreach ($youth_intro['coordinators'] as $coordinator) : ?>
+                                <li><?php echo esc_html($coordinator); ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                <?php endif; ?>
+            </div>
         </header>
 
         <?php

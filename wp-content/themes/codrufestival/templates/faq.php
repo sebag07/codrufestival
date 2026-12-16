@@ -7,7 +7,7 @@
 </style>
 <div class="container-fluid single-page header-padding">
 
-    <h1 id="faqTitle" class="text-center faqTitle" style="font-weight: 600;"><?php echo get_the_title(); ?></h1>
+    <h1 id="faqTitle" class="text-center faqTitle"><?php echo get_the_title(); ?></h1>
     <div class="container-fluid faq p-relative sectionPadding">
         <div class="container">
             <div class="row">

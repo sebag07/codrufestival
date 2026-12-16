@@ -6,7 +6,7 @@ $map_src = get_stylesheet_directory_uri() . '/images/map/codru-festival-map.webp
 ?>
 
 <div class="container termsPage pt-5 pb-5">
-    <h1 class="pt-5 pb-4 text-center" style="font-weight: 600;"><?php echo get_the_title(); ?></h1>
+    <h1 class="pt-5 pb-4 text-center"><?php echo get_the_title(); ?></h1>
     <div class="newsContainer row">
     <script src="https://unpkg.com/panzoom@9.4.0/dist/panzoom.min.js"></script>
     <script>

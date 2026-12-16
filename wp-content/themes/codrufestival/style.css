@@ -14,8 +14,9 @@
 :root {
     /*
      * CODRU 7 palette. The neon colours come from the edition's artwork: green from the logo and share images,
-     * pink, yellow and orange from the hero animation. Neon works as accent and fill, not as page background:
-     * pages are ink (near-black) so white text keeps its contrast. Put black text on neon fills, never white.
+     * pink, yellow and orange from the hero animation. Put black text on neon fills, never white.
+     * assets/css/afis.css, loaded after this file, puts the poster artwork behind every page. The ink (near-black)
+     * background here is what the header, the menu and the ?culori= variants build on.
      */
     --codru-neon-green: #67ea17;
     --codru-neon-pink: #f3459a;

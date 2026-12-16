@@ -41,9 +41,126 @@ function my_theme_enqueue_styles()
 
 add_action('wp_enqueue_scripts', 'my_theme_enqueue_styles');
 
+/** The poster look of the whole site. Priority 30 prints it after style.css and the React island styles. */
+function codrufestival_enqueue_poster_styles()
+{
+    if (!codrufestival_culori_variant()) {
+        wp_enqueue_style('codrufestival-afis', get_template_directory_uri() . '/assets/css/afis.css', array(), filemtime(get_template_directory() . '/assets/css/afis.css'));
+        wp_enqueue_style('codrufestival-meniu', get_template_directory_uri() . '/assets/css/meniu.css', array('codrufestival-afis'), filemtime(get_template_directory() . '/assets/css/meniu.css'));
+    }
+}
+
+add_action('wp_enqueue_scripts', 'codrufestival_enqueue_poster_styles', 30);
+
+/** "TELEFON" becomes "Telefon". */
+function codrufestival_sentence_case($text)
+{
+    return mb_strtoupper(mb_substr($text, 0, 1)) . mb_strtolower(mb_substr($text, 1));
+}
+
+/**
+ * The contact forms name their fields only in placeholders, which disappear while typing. This shows those names as
+ * labels above the fields, like on the job form. The names still come from WPForms and their WPML translations, so
+ * nothing changes in wp-admin.
+ */
+function codrufestival_contact_field_labels($properties)
+{
+    $name = $properties['inputs']['primary']['attr']['placeholder'] ?? '';
+    if ($name === '' || $properties['label']['value'] !== '' || codrufestival_culori_variant()) {
+        return $properties;
+    }
+
+    $properties['label']['value'] = codrufestival_sentence_case($name);
+    $properties['inputs']['primary']['attr']['placeholder'] = '';
+
+    return $properties;
+}
+
+add_filter('wpforms_field_properties', 'codrufestival_contact_field_labels', 20);
+
+/** The button says "Trimite", not "TRIMITE" as saved in WPForms. */
+function codrufestival_contact_submit_text($text)
+{
+    return codrufestival_culori_variant() ? $text : codrufestival_sentence_case($text);
+}
+
+add_filter('wpforms_field_submit', 'codrufestival_contact_submit_text');
+
+/**
+ * Prints the WPForms settings before the WPForms scripts (the footer scripts print at 20) instead of after them, at 99.
+ * Cookiebot's auto blocking holds back every script and runs them one by one after the page has loaded. jQuery then
+ * calls ready() as soon as wpforms.js runs, and its validation stops if the settings are not there yet.
+ */
+function codrufestival_print_wpforms_settings_first()
+{
+    $frontend = function_exists('wpforms') ? wpforms()->obj('frontend') : null;
+    if ($frontend && remove_action('wp_footer', array($frontend, 'footer_end'), 99)) {
+        add_action('wp_footer', array($frontend, 'footer_end'), 16);
+    }
+}
+
+add_action('wp', 'codrufestival_print_wpforms_settings_first');
+
+/**
+ * The contact form's error messages: the two common ones are worded as on the newsletter and job forms. For the rest,
+ * English pages use the plugin's own English texts, because the ones saved in WPForms > Settings are in Romanian and
+ * WPML does not translate them. Not in wp-admin, where saving the settings would overwrite the saved ones.
+ */
+function codrufestival_wpforms_messages($value, $key, $default)
+{
+    if (strpos($key, 'validation-') !== 0 || !$default || (is_admin() && !wp_doing_ajax())) {
+        return $value;
+    }
+
+    $shared = array(
+        'validation-required' => get_multilingual_text('Acest câmp este obligatoriu.', 'This field is required.'),
+        'validation-email' => get_multilingual_text('Introdu o adresă de email validă.', 'Enter a valid email address.'),
+    );
+
+    return $shared[$key] ?? get_multilingual_text($value, $default);
+}
+
+add_filter('wpforms_setting', 'codrufestival_wpforms_messages', 10, 3);
+
+/**
+ * The phone is a "number" field in WPForms, which browsers show with up and down arrows and which refuses spaces and
+ * "+". This makes it a phone field that accepts only the characters of a phone number. WPForms prints the type itself,
+ * so it is replaced in the output. Its script blocks the same keys from the document, which onkeypress keeps away.
+ */
+function codrufestival_contact_phone_start()
+{
+    ob_start();
+}
+
+function codrufestival_contact_phone_end()
+{
+    echo str_replace(
+        'type="number"',
+        'type="tel" autocomplete="tel" onkeypress="event.stopPropagation()" oninput="this.value = this.value.replace(/[^0-9+() .\/-]/g, \'\')"',
+        ob_get_clean()
+    );
+}
+
+add_action('wpforms_display_field_number', 'codrufestival_contact_phone_start', 1);
+add_action('wpforms_display_field_number', 'codrufestival_contact_phone_end', 99);
+
+/** WPForms keeps only digits, dots and minus signs, then refuses a number with several dots, like 0722.123.456. */
+function codrufestival_contact_phone_dots($entry, $form_data)
+{
+    foreach ($form_data['fields'] ?? array() as $id => $field) {
+        if ($field['type'] === 'number' && isset($entry['fields'][$id]) && is_string($entry['fields'][$id])) {
+            $entry['fields'][$id] = str_replace('.', '', $entry['fields'][$id]);
+        }
+    }
+
+    return $entry;
+}
+
+add_filter('wpforms_process_before_filter', 'codrufestival_contact_phone_dots', 10, 2);
+
 function codrufestival_enqueue_scripts()
 {
-    wp_register_script('main', get_template_directory_uri() . '/js/main.js', array('jquery'), '4123316', true);
+    wp_register_script('main', get_template_directory_uri() . '/js/main.js', array('jquery'), filemtime(get_template_directory() . '/js/main.js'), true);
     wp_enqueue_script('main');;
     wp_register_script('freewall', get_template_directory_uri() . '/js/freewall.min.js', array('jquery'), true);
     wp_enqueue_script('freewall');

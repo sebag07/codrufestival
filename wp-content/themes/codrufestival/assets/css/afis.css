@@ -1,0 +1,1506 @@
+/*
+ * The site's look: the CODRU 7 poster artwork behind every page. functions.php loads it and header.php adds the body
+ * class "afis".
+ *
+ * - Titles and short texts sit straight on the artwork, in black. Its darkest spot still gives black 5.6:1 contrast.
+ * - Cards are one solid neon colour with black text, a black button and a thick black outline: the artwork has the
+ *   same neon colours, so without the outline a yellow card vanishes on a yellow patch.
+ * - Long texts (rules, FAQ, schedule) are white on black panels.
+ * - Buttons are black with neon text on colour, and neon with black text on black.
+ *
+ * The artwork is a still image, without the 7 and with its halftone dots smoothed out, and stays in place while the
+ * page scrolls over it.
+ */
+
+.afis {
+    /* Side spacing of the whole site: the widest a section gets, and the least space it keeps at the screen's edge. */
+    --afis-latime: 1240px;
+    --afis-margine: 12px;
+    /* For a section's content: its width, centred with margin: auto. */
+    --afis-continut: min(var(--afis-latime), 100% - 2 * var(--afis-margine));
+    /* For full-width bars and strips: the side padding that brings their content to the same two lines. */
+    --afis-lateral: max(var(--afis-margine), (100% - var(--afis-latime)) / 2);
+    --afis-linie: 4px solid #000;
+    --afis-raza: 24px;
+    /* Fields of every form. Smaller than the buttons' radius, so a field never looks like a button. */
+    --afis-raza-camp: 10px;
+    /* Under the artwork, so black text never meets the theme's black page. */
+    background: var(--codru-neon-yellow);
+}
+
+/* A fixed layer rather than background-attachment: fixed, which iOS ignores. */
+.afis::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    background: var(--codru-neon-yellow) url("../../images/codru7/culori/fundal-afis.webp") center / cover no-repeat;
+    pointer-events: none;
+}
+
+@media (max-aspect-ratio: 4/5) {
+    .afis::after {
+        background-position: 12% center;
+    }
+}
+
+.afis footer,
+.afis #brandCultureAnchor,
+.afis .dark-background {
+    background: none;
+}
+
+/* ---------- Side spacing ---------- */
+
+/* Every section's outer edges stand on the same two lines, from the header to the footer. Full-width on purpose: the
+   hero, the artwork, the coloured bands and the aftermovie strip, which runs off the right edge. Centred titles,
+   logos and texts may be narrower. "#afis" matches nothing: it lends the selectors the weight of an id, which beats the
+   page-specific widths in style.css and in the templates. */
+.afis :is(#afis, .container-fluid) {
+    padding-right: 0;
+    padding-left: 0;
+}
+
+.afis :is(
+    #afis,
+    .container,
+    .partners-carousel-container,
+    .partnersPage,
+    .info-wrap,
+    .quintessence-container,
+    .codru-gallery-page__wrap,
+    .codru-youth-page__wrap,
+    .codru-careers__wrap,
+    .codru-footer__wrap,
+    .faqTitle
+) {
+    width: var(--afis-continut) !important; /* style.css makes some of them 100% wide on phones with !important */
+    max-width: none;
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: 0;
+    padding-left: 0;
+}
+
+/* Inside another one, the outer one already sets the lines. */
+.afis :is(#afis, .container) :is(.container, #sib-container) {
+    width: 100% !important;
+}
+
+/* The Quintessence is one panel, so its sections keep a distance from the panel's edge. */
+.afis :is(#afis, .quintessence-container) .container {
+    width: auto !important;
+    padding-right: 48px;
+    padding-left: 48px;
+}
+
+@media (max-width: 767px) {
+    .afis :is(#afis, .quintessence-container) .container {
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+}
+
+/* The files of the logo and the menu icon have empty margins. These values, measured on the painted pixels, bring the
+   C of the logo and the icon's lines exactly to the edges of the cards. */
+.afis :is(#afis, .site-navbar) .site-navbar-container {
+    padding-right: var(--afis-lateral);
+    padding-left: var(--afis-lateral);
+}
+
+.afis .site-navbar .header-logo {
+    margin-left: -7.25px;
+}
+
+.afis .site-navbar .header-mobile-toggle {
+    margin-right: -3.25px;
+}
+
+.afis .codru-reel-island {
+    --reel-inset: var(--afis-lateral);
+}
+
+/* Two ticket cards share the row. Three or more keep the theme's thirds. */
+@media (min-width: 992px) {
+    .afis #tickets-sale-section .row:has(> .ticket-card:nth-child(2):last-child) > .ticket-card {
+        width: 50%;
+    }
+}
+
+.afis .faq .row {
+    margin-right: 0;
+    margin-left: 0;
+}
+
+.afis .faq .sidebarContainer,
+.afis .info-wrap .categoriesContainer,
+.afis .singlePostContainer h1 {
+    padding-right: 0;
+    padding-left: 0;
+}
+
+.afis .activitiesContainer .categoriesContainer {
+    padding-right: 12px;
+    padding-left: 12px;
+}
+
+.afis .newsContainer.row:has(> .homepageNews) {
+    max-width: none;
+    margin-right: -12px;
+    margin-left: -12px;
+}
+
+/* Two logos side by side fit on a 320px screen. */
+.afis .partner-item {
+    min-width: 0;
+}
+
+.afis .partner-item img {
+    max-width: min(120px, 100%);
+}
+
+.afis .partners .partnersContainer img {
+    max-width: calc(100% - 10px);
+    height: auto;
+    aspect-ratio: 1;
+}
+
+/* The black shape behind the photo sticks out 3.5% more because it is tilted. Its tip, not the photo, reaches the line. */
+.afis .codru-plantations-intro__media {
+    --iesire: 56px;
+    padding-right: calc(20px + var(--iesire));
+}
+
+.afis .codru-plantations-intro__media .homepage-info-section-image-underlay {
+    right: calc(20px + 3.5%);
+    left: auto;
+    width: calc(100% - 40px - var(--iesire));
+}
+
+@media (max-width: 500px) {
+    .afis .codru-plantations-intro__media {
+        --iesire: 30px;
+    }
+}
+
+.afis .codru-youth-page :is(
+    .codru-youth-page__intro,
+    .codru-youth-page__lede,
+    .codru-youth-page__body,
+    .codru-youth-page__coordinators,
+    .codru-youth__description
+) {
+    max-width: none;
+}
+
+/* ---------- Text on the artwork ---------- */
+
+/* The ids in these two lists give every selector in them the weight of an id, which beats the page-specific rules. */
+
+.afis :is(
+    #tickets-sale-section h2,
+    .codru-reel__title,
+    #brandCultureAnchor .sectionTitle,
+    #partnersAnchor .sectionTitle,
+    #contact h2,
+    #newsletter h2,
+    .sectionTitle,
+    .sectionTitle h1,
+    .termsPage > h1,
+    .faqTitle,
+    .sidebar h2,
+    h1.info-title,
+    .singlePostContainer h1,
+    .main_title,
+    .main_title a,
+    .thank-you-hero h1,
+    .container404 h1,
+    .partnersTitle h2,
+    .codru-gallery-page__title,
+    .codru-youth-page__title,
+    .codru-youth__title,
+    .codru-careers__title,
+    .codru-careers__department-title,
+    .codru-careers__description h2,
+    .codru-careers__description h3,
+    .codru-plantations-intro__title,
+    .codru-plantation__title,
+    .codru-plantations__section-title
+) {
+    color: #000;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+}
+
+/* The theme's light weight gets lost on the artwork. */
+.afis :is(
+    #contact p,
+    .codru-youth-page__kicker,
+    .codru-youth-page__lede,
+    .codru-youth-page__funding p,
+    .codru-youth__subtitle,
+    .codru-careers__lede p,
+    .codru-careers__description,
+    .codru-careers__description p,
+    .codru-careers__description li,
+    .codru-careers__description a,
+    .codru-careers__empty,
+    .codru-careers__intro .codru-careers__job-meta,
+    .codru-careers__back,
+    .codru-careers__back span,
+    .codru-plantations__kicker,
+    .codru-plantations__link,
+    .codru-plantations-intro__lede,
+    .codru-plantations-intro__body,
+    .codru-plantations-stats dt,
+    .codru-plantations-stats dd,
+    .codru-plantation__headline,
+    .codru-plantation__content p,
+    .codru-gallery-page__empty,
+    .thank-you-hero p,
+    .container404 p
+) {
+    color: #000;
+    font-weight: 500;
+}
+
+.afis .codru-plantations-stats__item {
+    border-color: #000;
+}
+
+.afis .codru-plantation__fact {
+    border: 2px solid #000;
+    color: #000;
+}
+
+/* ---------- Buttons ---------- */
+
+.afis #contact .wpforms-submit,
+.afis .codru-general-button,
+.afis .button404,
+.afis .thank-you-button {
+    background: #000;
+    color: var(--codru-neon-yellow);
+}
+
+.afis #contact .wpforms-submit:hover,
+.afis .codru-general-button:hover,
+.afis .button404:hover,
+.afis .thank-you-button:hover {
+    background: #fff;
+    color: #000;
+}
+
+.afis .button404 {
+    border-radius: 999px;
+}
+
+.afis .categoriesContainer {
+    margin-bottom: 20px;
+}
+
+/* These are inline in the theme, and inline elements cannot tilt. */
+.afis :is(.codru-general-button, .button404, .thank-you-button) {
+    display: inline-block;
+}
+
+/* Every button tilts on hover and keyboard focus, like the footer links. */
+.afis :is(
+    .codru-general-button,
+    .codru7-hero__button,
+    .heroButtonMenu,
+    .wpforms-submit,
+    .sib-form-block__button,
+    .card-button a,
+    .button404,
+    .thank-you-button,
+    .info-cta,
+    .codru-plantare-teaser__button,
+    .codru-plantation-card__button
+) {
+    transition: transform 0.15s ease-out, background-color 0.15s, color 0.15s;
+}
+
+.afis :is(
+    .codru-general-button,
+    .codru7-hero__button,
+    .heroButtonMenu,
+    .button404,
+    .thank-you-button,
+    .info-cta
+):is(:hover, :focus-visible),
+.afis .codru-plantare-teaser__card:is(:hover, :focus-visible) .codru-plantare-teaser__button {
+    transform: rotate(-2deg) scale(1.04);
+}
+
+/* The wide ones tilt less: at 2 degrees their ends would swing too far. */
+.afis :is(.wpforms-submit, .sib-form-block__button, .card-button a):is(:hover, :focus-visible),
+.afis .codru-plantation-card__link:is(:hover, :focus-visible) .codru-plantation-card__button {
+    transform: rotate(-1.2deg) scale(1.02);
+}
+
+/* They turn white on hover, which needs an outline to stand out on the artwork. */
+.afis :is(.wpforms-submit, .sib-form-block__button, .codru-general-button, .button404, .thank-you-button):hover {
+    box-shadow: 0 0 0 2px #000 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .afis :is(
+        .codru-general-button,
+        .codru7-hero__button,
+        .heroButtonMenu,
+        .wpforms-submit,
+        .sib-form-block__button,
+        .card-button a,
+        .button404,
+        .thank-you-button,
+        .info-cta,
+        .codru-plantare-teaser__button,
+        .codru-plantation-card__button
+    ) {
+        transition: none;
+    }
+}
+
+/* Filter chips: black outline, filled black when chosen. */
+.afis :is(.activitiesCheckbox, .codru-youth__tab) {
+    border: 2px solid #000;
+    background: none;
+    color: #000;
+}
+
+.afis .activitiesCheckbox span {
+    color: inherit;
+}
+
+.afis :is(.activitiesCheckbox:hover, .codru-youth__tab:hover) {
+    background: #fff;
+    color: #000;
+}
+
+.afis :is(.activitiesCheckbox.activeCategory, .codru-youth__tab.is-active) {
+    background: #000;
+    color: var(--codru-neon-yellow);
+}
+
+/* ---------- Black panels for long texts ---------- */
+
+.afis :is(
+    .termsPage > div,
+    .accordion,
+    .info-content,
+    .singlePostInnerContent,
+    .entry-content,
+    .codru-youth-page__text,
+    .codru-youth__description
+) {
+    padding: 40px 48px;
+    border-radius: var(--afis-raza);
+    background: #000;
+    color: #fff;
+}
+
+/* The cookie list loads from Cookiebot, so the panel waits for it. The map is a picture and needs no panel. */
+.afis .termsPage > div:is(.newsContainer, .sectionTitle, .container, :not(:has(> :not(script)))) {
+    padding: 0;
+    background: none;
+}
+
+.afis .codru-youth-page__text {
+    margin-top: 28px;
+}
+
+.afis .festival-map-viewport,
+.afis .codru-youth__video {
+    border: var(--afis-linie);
+    border-radius: var(--afis-raza);
+    background: #000;
+    overflow: hidden;
+}
+
+.afis .entry-featured-image {
+    max-width: 100%;
+    height: auto;
+    margin: 24px 0;
+    border-radius: var(--afis-raza);
+}
+
+.afis .info-cta {
+    background: var(--codru-neon-green);
+    color: #000;
+}
+
+.afis .info-cta:hover {
+    background: #fff;
+    color: #000;
+}
+
+.afis .termsPage > div a {
+    color: var(--codru-neon-yellow);
+}
+
+/* ---------- Homepage ---------- */
+
+.afis :is(#tickets-sale-section h2, #brandCultureAnchor .sectionTitle, #partnersAnchor .sectionTitle, #contact h2) {
+    font-size: clamp(30px, 4vw, 60px);
+    line-height: 1.05;
+}
+
+.afis .codru-reel__title {
+    font-size: clamp(28px, 3.5vw, 52px);
+    line-height: 1.05;
+}
+
+.afis #tickets-sale-section h2,
+.afis #brandCultureAnchor .sectionTitle {
+    margin: 0 auto 36px;
+}
+
+.afis #tickets-sale-section .sectionPadding {
+    padding-top: 72px;
+}
+
+.afis #tickets-sale-section .row {
+    justify-content: center;
+}
+
+/* Tickets */
+.afis .card-inner {
+    --culoare: var(--codru-neon-pink);
+    border: var(--afis-linie);
+    background: var(--culoare);
+}
+
+.afis .ticket-card:nth-child(3n + 2) .card-inner { --culoare: var(--codru-neon-yellow); }
+.afis .ticket-card:nth-child(3n + 3) .card-inner { --culoare: var(--codru-neon-orange); }
+
+.afis .ticket-card h3,
+.afis .ticket-card p {
+    color: #000;
+}
+
+.afis .ticket-card #ticket-image {
+    fill: #000;
+}
+
+.afis .card-price {
+    font-size: 52px;
+    line-height: 1;
+}
+
+.afis .card-button a {
+    background: #000;
+    color: var(--culoare);
+}
+
+.afis .card-button a:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* Aftermovie and photos */
+.afis .codru-reel-section {
+    padding: 48px 0 64px;
+}
+
+.afis .codru-reel__arrows button,
+.afis .codru-reel__arrows button:disabled {
+    background: #000;
+    color: var(--codru-neon-yellow);
+}
+
+.afis .codru-reel__arrows button:hover:not(:disabled) {
+    background: #fff;
+    color: #000;
+}
+
+/* Values */
+.afis .codru-brand-culture-cards {
+    gap: 4px;
+    border: var(--afis-linie);
+    border-radius: var(--afis-raza);
+    background: #000;
+}
+
+/* Planting card */
+.afis .codru-plantare-teaser {
+    padding: 32px 0;
+}
+
+.afis .codru-plantare-teaser__card {
+    border: var(--afis-linie);
+}
+
+/* Partners: the white logos turn black. The half turn of the hue gives coloured logos their own colours back, which
+   the inversion alone swaps for their opposites. */
+.afis #partnersAnchor .sectionPadding {
+    padding: 72px 0 40px;
+}
+
+.afis #partnersAnchor .sectionTitle {
+    margin-bottom: 32px;
+}
+
+.afis .partner-item img,
+.afis .partners .partnersContainer img {
+    filter: invert(100%) hue-rotate(180deg);
+}
+
+/* The theme's logo grid is wider than its slide, which cuts the last logos at the edge. */
+@media (min-width: 1201px) {
+    .afis .partners-grid {
+        width: 100%;
+    }
+
+    .afis .partner-item {
+        padding: 0;
+    }
+}
+
+/* The hero melts into the artwork instead of ending in a hard edge. */
+@media (min-aspect-ratio: 801/1000) {
+    .afis .codru7-hero {
+        background: none;
+    }
+
+    .afis .codru7-hero__media {
+        -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent);
+        mask-image: linear-gradient(to bottom, #000 86%, transparent);
+    }
+
+    .afis .codru7-hero__toggle {
+        bottom: 16%;
+    }
+}
+
+@media (max-aspect-ratio: 4/5) {
+    .afis .codru7-hero {
+        background: linear-gradient(to bottom, var(--codru-neon-pink) 82%, transparent);
+    }
+}
+
+/* ---------- Other pages ---------- */
+
+/* Careers: job cards in the ticket colours. */
+.afis .codru-careers__department .codru-careers__department-title {
+    border-color: #000;
+}
+
+.afis .codru-careers__jobs li {
+    --culoare: var(--codru-neon-pink);
+    margin-top: 16px;
+}
+
+.afis .codru-careers__jobs li:nth-child(3n + 2) { --culoare: var(--codru-neon-yellow); }
+.afis .codru-careers__jobs li:nth-child(3n + 3) { --culoare: var(--codru-neon-orange); }
+
+.afis .codru-careers__job {
+    padding: 22px 24px;
+    border: var(--afis-linie);
+    border-radius: var(--afis-raza);
+    background: var(--culoare);
+}
+
+.afis .codru-careers__job :is(.codru-careers__job-title, .codru-careers__job-meta, .codru-careers__job-arrow) {
+    color: #000;
+}
+
+.afis .codru-careers__job:hover {
+    background: #fff;
+}
+
+/* Job application form, straight on the artwork. Its components take their colours from these variables. */
+.afis .codru-job-form {
+    --foreground: 0 0% 0%;
+    --muted-foreground: 0 0% 0%;
+    --primary: 0 0% 0%;
+    --primary-foreground: 58 100% 52%;
+    --input: 0 0% 0%;
+    --destructive: 0 100% 34%; /* for outlines on white only: red text is unreadable on the artwork */
+    padding: 0;
+    background: none;
+}
+
+.afis .codru-careers__description a {
+    text-decoration: underline;
+}
+
+.afis .codru-job-form :is(label, .codru-ui__choice) {
+    color: #000 !important;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.afis .codru-job-form .text-muted-foreground {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.afis .codru-job-form :is(input:not([type='file'], .codru-job-form__honeypot, [aria-hidden]), textarea, [role='combobox']) {
+    min-height: 48px;
+    padding: 10px 18px;
+    border-width: 2px !important;
+    border-radius: var(--afis-raza-camp) !important;
+    font-size: 17px;
+}
+
+.afis .codru-job-form textarea {
+    min-height: 130px;
+}
+
+.afis .codru-job-form :is(input, textarea, [role='combobox'])[aria-invalid='true'] {
+    border-color: hsl(var(--destructive)) !important;
+}
+
+/* Errors: a small black label under the field. */
+.afis .codru-job-form :is([id$='-form-item-message'], .codru-job-form__error) {
+    width: fit-content;
+    margin-top: 8px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: #000;
+    color: #fff !important;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.afis .codru-job-form [data-slot='attachment'] {
+    border-width: 2px !important;
+    border-radius: var(--afis-raza-camp) !important;
+    background: #fff !important;
+    color: #000 !important;
+}
+
+.afis .codru-job-form [data-slot='attachment-media'] {
+    border-radius: calc(var(--afis-raza-camp) - 4px) !important;
+    background: #000 !important;
+    color: var(--codru-neon-yellow) !important;
+}
+
+.afis .codru-job-form [data-slot='attachment-description'] {
+    color: #000 !important;
+}
+
+.afis .codru-job-form .codru-ui__choices .codru-choice-card {
+    border: 2px solid #000;
+    border-radius: var(--afis-raza-camp);
+}
+
+.afis .codru-job-form .codru-ui__choices[aria-invalid='true'] .codru-choice-card {
+    border-color: hsl(var(--destructive));
+}
+
+.afis .codru-job-form .codru-ui__choices .codru-choice-card:hover {
+    background: var(--codru-neon-yellow);
+}
+
+.afis .codru-job-form .codru-ui__choices .codru-choice-card:has([data-state='checked']) {
+    background: var(--codru-neon-green);
+}
+
+.afis .codru-job-form .codru-ui__segments {
+    border: 2px solid #000;
+    border-radius: var(--afis-raza-camp);
+}
+
+.afis .codru-job-form [role='checkbox'] {
+    border-width: 2px !important;
+}
+
+.afis .codru-job-form [role='checkbox'][data-state='unchecked'] {
+    background: #fff;
+}
+
+.afis .codru-job-form button[type='submit']:hover {
+    color: #000;
+}
+
+/* "Add another link" */
+.afis .codru-job-form button.justify-self-start:hover {
+    background: #000;
+    color: var(--codru-neon-yellow) !important;
+}
+
+.afis .codru-careers .codru-job-form :is(input, textarea, button, [role='combobox'], a):focus-visible,
+.afis .codru-careers .codru-job-form button[type='submit']:focus-visible,
+.afis .codru-careers a:focus-visible {
+    outline: 3px solid #000 !important;
+    outline-offset: 2px;
+}
+
+/* Planting editions */
+.afis .codru-plantation-card {
+    --culoare: var(--codru-neon-pink);
+}
+
+.afis .codru-plantation-card:nth-child(3n + 2) { --culoare: var(--codru-neon-yellow); }
+.afis .codru-plantation-card:nth-child(3n + 3) { --culoare: var(--codru-neon-orange); }
+
+.afis .codru-plantation-card__link {
+    border: var(--afis-linie);
+    background: var(--culoare);
+}
+
+.afis .codru-plantation-card :is(.codru-plantation-card__title, .codru-plantation-card__text, .codru-plantation-card__facts) {
+    color: #000;
+}
+
+.afis .codru-plantation-card__text {
+    font-weight: 500;
+}
+
+.afis .codru-plantation-card__button {
+    background: #000;
+    color: var(--culoare);
+}
+
+.afis .codru-plantation-card__link:hover .codru-plantation-card__button {
+    background: #fff;
+    color: #000;
+}
+
+.afis .homepage-info-section-image-underlay {
+    background: #000 !important; /* its green is set inline */
+}
+
+.afis :is(.codru-plantation-placeholder, .codru-youth-page__funding) img {
+    filter: brightness(0);
+}
+
+/* The old artwork on the 404 and thank-you pages gives way to the poster. */
+.afis .container404 :is(.heroBG, .heroOverlayGradient),
+.afis .thank-you-hero::before {
+    display: none;
+}
+
+.afis .thank-you-hero {
+    background: none;
+}
+
+.afis .thank-you-hero h1 {
+    margin-top: 28px;
+}
+
+.afis .thank-you-hero :is(.thank-you-logo, .footerSocials img) {
+    filter: brightness(0);
+}
+
+/* The Quintessence has its own dark artwork: it becomes one black panel. */
+.afis .quintessence-container {
+    margin-top: 40px;
+    margin-bottom: 40px;
+    border-radius: var(--afis-raza);
+    background: #000;
+    overflow: hidden;
+}
+
+.afis .quintessence-container .codru-general-button {
+    background: var(--codru-neon-green);
+    color: #000;
+}
+
+/* ---------- Contact, newsletter, footer ---------- */
+
+.afis footer {
+    padding-bottom: 0;
+}
+
+.afis footer > .container-fluid {
+    padding: 0;
+}
+
+/* The newsletter's pink rises behind the contact form, so the two sections read as one. */
+.afis #contact {
+    --roz: 243 69 154;
+    padding: 72px 0 88px !important;
+    background: linear-gradient(
+        to top,
+        rgb(var(--roz)),
+        rgb(var(--roz) / 0.86) 70px,
+        rgb(var(--roz) / 0.5) 180px,
+        rgb(var(--roz) / 0.15) 290px,
+        rgb(var(--roz) / 0) 380px
+    );
+}
+
+.afis #newsletter {
+    margin-top: -1px; /* no hairline between the two pinks */
+    padding: 24px 0 72px;
+    background: var(--codru-neon-pink);
+}
+
+.afis #newsletter > .container,
+.afis #newsletter #sib-container {
+    max-width: none !important;
+    padding: 0;
+}
+
+/* Both forms are festival tickets: a neon ticket with the fields and a black stub with the 7 and the button, torn off
+   along the dashed line. The mask cuts the two notches and the first two gradients draw their outline. */
+.afis #contact .contactSectionLeftSide,
+.afis #newsletter #sib-form {
+    --cotor: 258px; /* the stub, with the ticket's border */
+    --x: calc(100% - var(--cotor));
+    display: grid;
+    grid-template-columns: 1fr 1fr 30px 200px;
+    gap: 24px;
+    align-items: start;
+    justify-content: stretch;
+    margin: 0 auto;
+    /* 16px on the right puts the button halfway between the dashed line and the ticket's edge. */
+    padding: 44px 16px 44px 40px !important;
+    border: var(--afis-linie);
+    border-radius: var(--afis-raza);
+    background:
+        radial-gradient(circle at var(--x) 0, #000 20px, #0000 20.5px),
+        radial-gradient(circle at var(--x) 100%, #000 20px, #0000 20.5px),
+        repeating-linear-gradient(var(--culoare) 0 10px, #0000 10px 20px) calc(100% - var(--cotor) + 14px) 0 / 3px 100% no-repeat,
+        linear-gradient(#000 0 0) right / var(--cotor) 100% no-repeat,
+        var(--culoare);
+    background-origin: border-box;
+    -webkit-mask: radial-gradient(circle at var(--x) 0, #0000 16px, #000 16.5px), radial-gradient(circle at var(--x) 100%, #0000 16px, #000 16.5px);
+    -webkit-mask-composite: source-in;
+    mask: radial-gradient(circle at var(--x) 0, #0000 16px, #000 16.5px), radial-gradient(circle at var(--x) 100%, #0000 16px, #000 16.5px);
+    mask-composite: intersect;
+    text-align: left;
+}
+
+.afis #contact .contactSectionLeftSide {
+    --culoare: var(--codru-neon-yellow);
+    grid-template-areas: "titlu titlu . sapte" "text text . sapte" "nume mesaj . sapte" "email mesaj . sapte" "telefon mesaj . trimite";
+}
+
+.afis #newsletter #sib-form {
+    --culoare: var(--codru-neon-green);
+    grid-template-areas: "titlu titlu . sapte" "text text . sapte" "email acord . sapte" "declaratie declaratie . trimite";
+}
+
+/* The 7, in the ticket's colour. */
+.afis #contact .contactSectionLeftSide::after,
+.afis #newsletter #sib-form::after {
+    content: "";
+    grid-area: sapte;
+    align-self: center;
+    justify-self: center;
+    width: 150px;
+    aspect-ratio: 157 / 179;
+    background: var(--culoare);
+    -webkit-mask: url("../../images/codru7/culori/sapte.svg") center / contain no-repeat;
+    mask: url("../../images/codru7/culori/sapte.svg") center / contain no-repeat;
+    pointer-events: none;
+}
+
+/* The plugins nest their fields in wrappers. Without those, each part is a cell of the ticket. Fields are picked by id:
+   WPForms adds a hidden anti-spam field at a random place among them. */
+.afis #contact :is(.wpforms-container, .wpforms-form, .wpforms-field-container, .wpforms-submit-container) {
+    display: contents;
+}
+
+.afis #contact h2 { grid-area: titlu; }
+.afis #contact .contactSectionLeftSide > p { grid-area: text; }
+.afis #contact [id$="field_0-container"] { grid-area: nume; }
+.afis #contact [id$="field_1-container"] { grid-area: email; }
+.afis #contact [id$="field_3-container"] { grid-area: telefon; }
+.afis #contact [id$="field_6-container"] { grid-area: mesaj; }
+.afis #contact .wpforms-submit { grid-area: trimite; }
+
+.afis #newsletter #sib-form > div:nth-of-type(1) { grid-area: titlu; }
+.afis #newsletter #sib-form > div:nth-of-type(2) { grid-area: text; }
+.afis #newsletter #sib-form > div:nth-of-type(3) { grid-area: email; }
+.afis #newsletter #sib-form > div:nth-of-type(4) { grid-area: acord; }
+.afis #newsletter #sib-form > div:nth-of-type(5) { grid-area: declaratie; }
+.afis #newsletter #sib-form > div:nth-of-type(6) { grid-area: trimite; align-self: end; }
+
+.afis #newsletter #sib-form > div {
+    min-width: 0;
+    padding: 0 !important;
+}
+
+/* After sending, the confirmation or the error takes the place of the intro. */
+.afis #contact :is(.wpforms-confirmation-container-full, .wpforms-error-container) {
+    grid-area: text;
+}
+
+.afis #contact .contactSectionLeftSide:has(.wpforms-confirmation-container-full, .wpforms-error-container) > p {
+    display: none;
+}
+
+/* Titles and texts */
+.afis #contact :is(h2, p) {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+}
+
+.afis #contact .contactSectionLeftSide > p {
+    margin-top: -12px;
+}
+
+/* !important because style.css caps heading sizes with it. */
+.afis #contact h2 {
+    font-size: clamp(26px, 3.4vw, 38px) !important;
+}
+
+.afis #newsletter h2 {
+    margin: 0;
+    font-size: clamp(24px, 2.8vw, 32px) !important;
+    line-height: 1.05;
+    text-align: left;
+}
+
+.afis #newsletter h2,
+.afis #newsletter .sib-form label,
+.afis #newsletter .sib-form p,
+.afis #newsletter .entry__specification {
+    color: #000 !important;
+}
+
+.afis #newsletter .sib-text-form-block p {
+    margin: 0;
+    font-size: 18px;
+}
+
+.afis #newsletter .sib-form__declaration {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.afis #newsletter .sib-form__declaration p {
+    margin: 0;
+}
+
+/* Brevo's blue shield is too weak on colour. */
+.afis #newsletter .svgIcon-sphere {
+    width: 36px !important;
+    height: 36px !important;
+    filter: brightness(0);
+}
+
+/* Fields, like on the job form: a black label above a white field with a black outline. */
+.afis #contact .wpforms-field-container > .wpforms-field {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.afis #contact .wpforms-field-label,
+.afis #newsletter .entry__label {
+    margin: 0 0 8px;
+    color: #000;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    line-height: 1.25;
+}
+
+/* The asterisks of required fields: both plugins make them red, which is unreadable on colour. */
+.afis #contact .wpforms-required-label,
+.afis #newsletter .entry__label::after {
+    color: #000;
+    font-weight: 600;
+}
+
+.afis #newsletter .entry__label::after {
+    content: " " attr(data-required);
+}
+
+.afis #contact .wpforms-field :is(input:not([type='checkbox'], [type='radio']), textarea),
+.afis #newsletter .entry__field {
+    height: 48px !important;
+    margin: 0 !important;
+    padding: 10px 16px !important;
+    border: 2px solid #000 !important;
+    border-radius: var(--afis-raza-camp) !important;
+    color: #000 !important;
+    font-size: 17px;
+    text-align: left !important;
+}
+
+/* The message is as tall as the three fields beside it. */
+.afis #contact [id$="field_6-container"] {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+}
+
+.afis #contact .wpforms-field-container .wpforms-field textarea {
+    flex: 1 0 140px;
+    height: 140px !important;
+    padding: 12px 16px !important;
+}
+
+.afis #newsletter .entry__field .input {
+    padding: 0;
+    color: #000;
+    font-size: 17px;
+}
+
+/* The label already says it. */
+.afis #newsletter .entry__field .input::placeholder {
+    color: transparent;
+}
+
+/* Focus: the job form's black ring, with white between the ring and the field. */
+.afis #contact .wpforms-field :is(input:not([type='checkbox'], [type='radio']), textarea):focus,
+.afis #newsletter .entry__field:focus-within,
+.afis #newsletter .input_replaced:focus-visible + .checkbox {
+    outline: 3px solid #000 !important;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #fff !important;
+}
+
+/* :user-invalid covers the browser's own check, which runs when the plugin's script does not. */
+.afis #contact .wpforms-field :is(input:not([type='checkbox'], [type='radio']), textarea):is(.wpforms-error, :user-invalid),
+.afis #newsletter .entry_errored :is(.entry__field, .checkbox) {
+    border-color: #ad0000 !important;
+}
+
+/* Errors: a small black label under the field, as on the job form. The plugins' red is too faint on colour. */
+.afis #contact em.wpforms-error,
+.afis #newsletter .entry_errored .entry__error--primary:not(:empty) {
+    display: block !important;
+    width: fit-content;
+    margin: 8px 0 0;
+    padding: 4px 10px;
+    border: 0;
+    border-radius: 8px !important;
+    background: #000 !important;
+    color: #fff !important;
+    font-size: 15px !important;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* WPForms puts a warning sign before its errors. The other forms have none. */
+.afis #contact em.wpforms-error::before {
+    display: none;
+}
+
+.afis #contact .wpforms-submit,
+.afis #newsletter .sib-form-block__button {
+    min-height: 48px;
+    border-radius: 24px !important;
+    background: var(--culoare);
+    color: #000;
+    font-size: 18px;
+}
+
+.afis #contact .wpforms-submit {
+    align-self: end;
+}
+
+.afis #contact .wpforms-submit:is(:hover, :focus-visible),
+.afis #newsletter .sib-form-block__button:is(:hover, :focus-visible) {
+    background: #fff;
+    color: #000;
+}
+
+.afis #contact .wpforms-field-label-inline {
+    color: #000 !important;
+}
+
+.afis #contact .wpforms-confirmation-container-full {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+.afis #contact .wpforms-confirmation-container-full .tw-data-text {
+    margin: 0;
+    padding: 0;
+    color: #000 !important;
+    text-align: left;
+    white-space: normal;
+}
+
+@media (min-width: 992px) {
+    .afis #contact .contactSectionLeftSide:has(.wpforms-confirmation-container-full) {
+        grid-template-areas: "titlu titlu . sapte" "text text . sapte";
+    }
+}
+
+/* Brevo's messages after sending: a black panel as wide as the ticket. !important because their colours are inline. */
+.afis #newsletter .sib-form-message-panel {
+    max-width: none !important;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: var(--afis-raza-camp) !important;
+    background: #000 !important;
+    color: #fff !important;
+    font-size: 18px !important;
+}
+
+.afis #newsletter .sib-notification__icon {
+    color: var(--codru-neon-yellow);
+}
+
+/* Newsletter consent: a box large enough to tap, beside its text. The real checkbox is invisible and gives the
+   drawn one its state. */
+.afis #newsletter .entry__choice {
+    padding: 0;
+    text-indent: 0;
+}
+
+.afis #newsletter .entry__choice label {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 12px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.afis #newsletter .checkbox {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    border: 2px solid #000;
+    border-radius: 6px;
+}
+
+.afis #newsletter .input_replaced:checked + .checkbox {
+    border-color: #000;
+    background: #000;
+}
+
+.afis #newsletter .checkbox::before {
+    inset: 2px auto auto 7px;
+    width: 7px;
+    height: 13px;
+    margin: 0;
+    border-color: var(--codru-neon-yellow);
+    transform: rotate(45deg);
+    transform-origin: center;
+}
+
+.afis #newsletter .entry__choice p {
+    display: block;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+}
+
+.afis #newsletter .entry__specification {
+    max-width: none;
+    font-size: 15px !important;
+    line-height: 1.4;
+}
+
+/* Tablet and phone: the stub moves to the bottom of the ticket, with a small 7 left of the button. */
+@media (max-width: 991px) {
+    .afis #contact .contactSectionLeftSide,
+    .afis #newsletter #sib-form {
+        --cotor: 108px;
+        --y: calc(100% - var(--cotor));
+        grid-template-columns: 1fr 1fr;
+        /* 18px at the bottom puts the button halfway between the dashed line and the ticket's edge. */
+        padding: 36px 32px 18px !important;
+        background:
+            radial-gradient(circle at 0 var(--y), #000 20px, #0000 20.5px),
+            radial-gradient(circle at 100% var(--y), #000 20px, #0000 20.5px),
+            repeating-linear-gradient(to right, var(--culoare) 0 10px, #0000 10px 20px) 0 calc(100% - var(--cotor) + 14px) / 100% 3px no-repeat,
+            linear-gradient(#000 0 0) bottom / 100% var(--cotor) no-repeat,
+            var(--culoare);
+        background-origin: border-box;
+        -webkit-mask: radial-gradient(circle at 0 var(--y), #0000 16px, #000 16.5px), radial-gradient(circle at 100% var(--y), #0000 16px, #000 16.5px);
+        -webkit-mask-composite: source-in;
+        mask: radial-gradient(circle at 0 var(--y), #0000 16px, #000 16.5px), radial-gradient(circle at 100% var(--y), #0000 16px, #000 16.5px);
+        mask-composite: intersect;
+    }
+
+    .afis #contact .contactSectionLeftSide {
+        grid-template-areas: "titlu titlu" "text text" "nume mesaj" "email mesaj" "telefon mesaj" "trimite trimite";
+    }
+
+    .afis #newsletter #sib-form {
+        grid-template-areas: "titlu titlu" "text text" "email acord" "declaratie declaratie" "trimite trimite";
+    }
+
+    .afis #contact .wpforms-submit,
+    .afis #newsletter #sib-form > div:nth-of-type(6) {
+        width: auto;
+        margin: 40px 0 0 66px;
+    }
+
+    .afis #contact .contactSectionLeftSide::after,
+    .afis #newsletter #sib-form::after {
+        grid-area: trimite;
+        align-self: end;
+        justify-self: start;
+        width: 42px;
+    }
+}
+
+@media (max-width: 767px) {
+    .afis #contact {
+        padding: 40px 0 56px !important;
+    }
+
+    .afis #newsletter {
+        padding: 16px 0 48px;
+    }
+
+    .afis #contact .contactSectionLeftSide,
+    .afis #newsletter #sib-form {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 28px 20px 18px !important;
+    }
+
+    .afis #contact .contactSectionLeftSide {
+        grid-template-areas: "titlu" "text" "nume" "email" "telefon" "mesaj" "trimite";
+    }
+
+    .afis #newsletter #sib-form {
+        grid-template-areas: "titlu" "text" "email" "acord" "declaratie" "trimite";
+    }
+
+    /* The largest size that keeps "Contactează-ne" on one line inside the ticket. */
+    .afis :is(#contact, #newsletter) h2 {
+        font-size: min(5.5vw, 34px) !important;
+    }
+}
+
+/* Footer: the newsletter's pink runs on through orange into yellow. Yellow is also the colour behind the page, so
+   nothing changes when scrolling past the end. */
+.afis .codru-footer {
+    position: relative;
+    margin-top: -1px; /* no hairline between the two pinks */
+    padding: 48px 0 40px;
+    background: linear-gradient(var(--codru-neon-pink), var(--codru-neon-orange) 50%, var(--codru-neon-yellow));
+}
+
+/* Both logos stand at the same height, the height of the drawn letters. */
+.codru-footer__logos {
+    --inaltime: clamp(60px, 10.4vw, 132px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+/* The file has empty margins: its drawing is 69.5% of the file's height and starts 4.3% in from the left. */
+.codru-footer__codru {
+    height: var(--inaltime);
+}
+
+.codru-footer__codru img {
+    display: block;
+    width: auto;
+    max-width: none;
+    height: calc(var(--inaltime) / 0.695);
+    margin: calc(var(--inaltime) * -0.2195) calc(var(--inaltime) * -0.2134);
+}
+
+.codru-footer__teg {
+    width: auto;
+    height: var(--inaltime);
+    filter: brightness(0);
+}
+
+.codru-footer ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.codru-footer__contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 32px;
+    margin-top: 56px;
+}
+
+.codru-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-size: 19px;
+}
+
+.codru-footer__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.codru-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-size: 16px;
+}
+
+ul.codru-footer__legal {
+    margin-top: 24px;
+}
+
+/* Links. On hover and keyboard focus they become a tilted black label, like the date in the hero. The negative
+   margins line the text up with the logo, not the label's edge. */
+.codru-footer__links,
+.codru-footer__socials,
+.codru-footer__legal {
+    margin-left: -12px !important;
+}
+
+.codru-footer :is(li, .codru-footer__socials) a {
+    display: inline-flex;
+    position: relative;
+    align-items: center;
+    gap: 14px;
+    min-height: 44px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    color: #000;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: transform 0.15s ease-out;
+    isolation: isolate;
+}
+
+.codru-footer a img {
+    flex: none;
+}
+
+.codru-footer :is(li, .codru-footer__socials) a img {
+    width: 24px;
+    height: 24px;
+    filter: brightness(0);
+}
+
+.codru-footer :is(li, .codru-footer__socials) a:is(:hover, :focus-visible) {
+    background: #000;
+    color: #fff;
+    outline: none;
+    transform: rotate(-2deg) scale(1.04);
+}
+
+.codru-footer :is(li, .codru-footer__socials) a:is(:hover, :focus-visible) img {
+    filter: brightness(0) invert(100%);
+}
+
+/* Tints the white text and icon yellow in one go: the icons are image files, which CSS cannot recolour. */
+.codru-footer :is(li, .codru-footer__socials) a:is(:hover, :focus-visible)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--codru-neon-yellow);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+}
+
+.codru-footer__codru {
+    transition: transform 0.15s ease-out;
+}
+
+.codru-footer__codru:is(:hover, :focus-visible) {
+    transform: rotate(-1.5deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .codru-footer a {
+        transition: none !important;
+    }
+}
+
+/* The last icon lines up with the logo above it, not its label's edge. */
+.codru-footer__contact .codru-footer__socials {
+    margin-right: -12px;
+}
+
+/* Tablet and phone: the rows stack, so everything is centred. */
+@media (max-width: 1259px) {
+    .codru-footer__logos {
+        justify-content: center;
+        gap: 36px clamp(36px, 8vw, 88px);
+    }
+
+    .codru-footer__contact {
+        flex-direction: column;
+    }
+
+    .codru-footer__links,
+    .codru-footer__socials,
+    .codru-footer__legal {
+        justify-content: center;
+        margin-right: 0 !important;
+        margin-left: 0 !important;
+    }
+}
+
+@media (max-width: 575px) {
+    .codru-footer__logos {
+        --inaltime: 18.5vw;
+        flex-direction: column;
+    }
+
+    .codru-footer__links {
+        align-items: center;
+        flex-direction: column;
+        font-size: 18px;
+    }
+
+    /* All six icons fit in one row on a 320px screen. */
+    .codru-footer__socials {
+        gap: 0;
+    }
+
+    .codru-footer .codru-footer__socials a {
+        padding: 4px 10px;
+    }
+}
+
+@media (max-width: 767px) {
+    /* Keeps "confidențialitate" and "Quintessence" in one piece. */
+    .afis .termsPage > h1,
+    .afis .quintessence-container .hero-title {
+        font-size: 5.3vw !important;
+    }
+
+    .afis .accordionTitleContainer .accordionTitle {
+        max-width: none;
+    }
+
+    .afis #thank-you-socials {
+        gap: 16px;
+    }
+
+    /* Long links and words wrap inside the panel on the narrowest phones. */
+    .afis .termsPage > div,
+    .afis .accordion-button {
+        overflow-wrap: anywhere;
+    }
+
+    /* The privacy policy's two-column tables: each term above its text. */
+    .afis .termsPage > div :is(table, tbody, tr, td) {
+        display: block;
+        width: auto !important;
+        height: auto !important;
+    }
+
+    .afis :is(
+        .termsPage > div,
+        .accordion,
+        .info-content,
+        .singlePostInnerContent,
+        .entry-content,
+        .codru-youth-page__text,
+        .codru-youth__description
+    ) {
+        padding: 28px 20px;
+    }
+}

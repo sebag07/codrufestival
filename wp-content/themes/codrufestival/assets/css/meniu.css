@@ -1,0 +1,281 @@
+/*
+ * The mobile menu: hamburger, drawer and everything in it, plus the header's two ends. Loaded right after
+ * afis.css, whose footer links set the effect: on hover, press and keyboard focus a link becomes a tilted label. The
+ * footer is light, so its labels are black. Here everything sits on black, so the labels are neon with black text and
+ * icons.
+ *
+ * - Green opens and closes the menu, yellow is for the links: the footer's black and yellow, reversed.
+ * - Hover counts only with a real pointer. Phones keep :hover after a tap, which would leave the label stuck.
+ * - Keyboard focus follows style.css: data-pointer-focus on <html> means the last input was a mouse or a finger.
+ */
+
+.afis {
+    --meniu-buton: var(--codru-neon-green);
+    --meniu-link: var(--codru-neon-yellow);
+    /* The drawer's side spacing: text, icons, buttons and the X all stand on it. */
+    --meniu-margine: 24px;
+    /* How far a label reaches past its text, into that spacing. */
+    --meniu-eticheta: 10px;
+}
+
+/* ---------- The header's two ends ---------- */
+
+/* Phones and tablets: the logo and the hamburger stand on the line of the cards. Margins, in afis.css, move them only
+   by whole pixels, which leaves their edges a fraction inside that line. A transform moves them by the rest. */
+@media (max-width: 991.98px) {
+    .afis .site-navbar .header-logo img {
+        transform: translateX(-0.5px);
+    }
+
+    .afis .header-mobile-toggle svg {
+        transform: translateX(0.25px);
+    }
+}
+
+/* Desktop: the header runs across the whole screen, as before the side spacing in afis.css, which would hold it to the
+   content's width. */
+@media (min-width: 992px) {
+    .afis .site-navbar .site-navbar-container {
+        --afis-lateral: 30px;
+    }
+
+    .afis .site-navbar .header-logo {
+        margin-left: 0;
+    }
+}
+
+/* ---------- The drawer ---------- */
+
+.afis .site-mobile-menu {
+    display: flex;
+    flex-direction: column;
+    /* Was 300px. The strip left beside it on small phones is where a tap closes the menu. */
+    width: min(340px, 100vw - 16px);
+    height: 100vh;
+    /* Without the part a phone's toolbar covers. */
+    height: 100dvh;
+}
+
+.afis .site-mobile-menu .site-mobile-menu-header {
+    flex: none;
+    float: none;
+    padding: 0;
+}
+
+.afis .site-mobile-menu .site-mobile-menu-header .site-mobile-menu-close {
+    display: flex;
+    justify-content: flex-end;
+    float: none;
+    margin: 0;
+}
+
+.afis .site-mobile-menu .site-mobile-menu-body {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    padding: 12px var(--meniu-margine) 24px;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+}
+
+.afis .site-mobile-menu .site-nav-wrap {
+    min-height: 0;
+}
+
+.afis .site-mobile-menu .site-nav-wrap > li {
+    float: none;
+    margin-bottom: 4px;
+}
+
+/* ---------- The links, buttons and icons at rest ---------- */
+
+.afis .header-mobile-toggle,
+.afis .site-mobile-menu .js-menu-toggle,
+.afis .site-mobile-menu .site-nav-wrap :is(li, .headerSocials) a {
+    border-radius: 8px;
+    transition: transform 0.15s ease-out;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* afis.css places the hamburger, close to the screen's edge. So its label and its 44px touch area are drawn around
+   the icon without changing the link's own size: they count from its 26 x 30px box, where the icon is 4px down. */
+.afis .site-navbar .header-mobile-toggle {
+    isolation: isolate;
+}
+
+.afis .header-mobile-toggle::before,
+.afis .header-mobile-toggle::after {
+    content: "";
+    position: absolute;
+    inset: -5px -6px -9px -12px;
+    z-index: -1;
+}
+
+.afis .header-mobile-toggle::before {
+    inset: -1px -5px -5px;
+    border-radius: 8px;
+}
+
+.afis .site-mobile-menu .js-menu-toggle {
+    display: grid;
+    position: relative;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    /* The X itself ends on the line. Like the hamburger's, the label is smaller than the touch area. */
+    margin-right: calc(var(--meniu-margine) - 10px);
+    padding-left: 6px;
+    isolation: isolate;
+    transform-origin: calc(100% - 19px) 50%;
+}
+
+.afis .site-mobile-menu .js-menu-toggle::before {
+    content: "";
+    position: absolute;
+    inset: 4px 1px 4px 7px;
+    z-index: -1;
+    border-radius: 8px;
+}
+
+.afis .site-mobile-menu .site-mobile-menu-header .site-mobile-menu-close span {
+    padding: 0;
+    color: inherit;
+    transition: none;
+}
+
+.afis .site-mobile-menu .site-nav-wrap li a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 48px;
+    margin-left: calc(-1 * var(--meniu-eticheta));
+    padding: 4px var(--meniu-eticheta);
+    line-height: 1.2;
+    /* Tilts around its left end, so a long label grows into the drawer, not over its edge. */
+    transform-origin: 0 50%;
+}
+
+.afis .site-mobile-menu .site-nav-wrap > li > a {
+    font-size: 22px;
+}
+
+.afis .site-mobile-menu .site-nav-wrap > li > ul > li {
+    padding-left: 20px;
+}
+
+.afis .site-mobile-menu .site-nav-wrap .headerSocials {
+    gap: 0;
+    justify-content: space-between;
+    margin: 12px calc(-1 * var(--meniu-eticheta)) 20px;
+}
+
+.afis .site-mobile-menu .site-nav-wrap .headerSocials a {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+}
+
+.afis .site-mobile-menu .site-mobile-menu-button-container {
+    padding: 0;
+}
+
+.afis .site-mobile-menu .site-nav-wrap .heroButtonMenu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* style.css turns the text of every menu link white on hover, which is unreadable on these buttons. */
+.afis .site-mobile-menu .site-nav-wrap .heroButtonMenu:hover {
+    color: #000;
+}
+
+/* The page you are on. header.php sets aria-current. */
+.afis .site-mobile-menu .site-nav-wrap a[aria-current] {
+    color: var(--meniu-link);
+    /* style.css takes the underline off every link with !important. */
+    text-decoration: underline 3px !important;
+    text-underline-offset: 6px;
+}
+
+/* ---------- The tilted label ---------- */
+
+/* The same look twice: hover has to sit inside @media, press and keyboard focus outside it. */
+.afis :is(
+    .header-mobile-toggle,
+    .site-mobile-menu .js-menu-toggle,
+    .site-mobile-menu .site-nav-wrap :is(li, .headerSocials) a
+):is(:active, html:not([data-pointer-focus]) :focus-visible) {
+    z-index: 1;
+    color: #000;
+    transform: rotate(-2deg) scale(1.04);
+}
+
+.afis .site-mobile-menu .site-nav-wrap :is(li, .headerSocials) a:is(:active, html:not([data-pointer-focus]) :focus-visible) {
+    background: var(--meniu-link);
+}
+
+.afis :is(.header-mobile-toggle, .site-mobile-menu .js-menu-toggle):is(:active, html:not([data-pointer-focus]) :focus-visible)::before {
+    background: var(--meniu-buton);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .afis :is(
+        .header-mobile-toggle,
+        .site-mobile-menu .js-menu-toggle,
+        .site-mobile-menu .site-nav-wrap :is(li, .headerSocials) a
+    ):hover {
+        z-index: 1;
+        color: #000;
+        transform: rotate(-2deg) scale(1.04);
+    }
+
+    .afis .site-mobile-menu .site-nav-wrap :is(li, .headerSocials) a:hover {
+        background: var(--meniu-link);
+    }
+
+    .afis :is(.header-mobile-toggle, .site-mobile-menu .js-menu-toggle):hover::before {
+        background: var(--meniu-buton);
+    }
+
+    .afis .site-mobile-menu .site-nav-wrap .headerSocials a:hover img {
+        filter: brightness(0);
+    }
+}
+
+.afis .site-mobile-menu .site-nav-wrap .headerSocials a:is(:active, html:not([data-pointer-focus]) :focus-visible) img {
+    filter: brightness(0);
+}
+
+/* The tickets and vote buttons tilt in afis.css and change colour in style.css. After a tap they go back to normal. */
+@media (hover: none), (pointer: coarse) {
+    html[data-pointer-focus] .afis .site-mobile-menu .site-nav-wrap .heroButtonMenu:not(:active) {
+        background: var(--button-color);
+        transform: none;
+    }
+
+    html[data-pointer-focus] .afis .site-mobile-menu .site-nav-wrap .codru-vote-button:not(:active) {
+        background: var(--codru-neon-orange);
+    }
+}
+
+/* The focus ring is black and inside the label: outside it, the edge of the screen or the drawer would cut it off. */
+.afis :is(.header-mobile-toggle, .site-mobile-menu .js-menu-toggle):focus-visible {
+    outline: none !important;
+}
+
+html:not([data-pointer-focus]) .afis .site-mobile-menu .site-nav-wrap :is(li, .headerSocials) a:focus-visible,
+html:not([data-pointer-focus]) .afis :is(.header-mobile-toggle, .site-mobile-menu .js-menu-toggle):focus-visible::before {
+    outline: 2px solid #000 !important;
+    outline-offset: -4px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .afis .header-mobile-toggle,
+    .afis .site-mobile-menu .js-menu-toggle,
+    .afis .site-mobile-menu .site-nav-wrap :is(li, .headerSocials) a {
+        transition: none;
+    }
+}
