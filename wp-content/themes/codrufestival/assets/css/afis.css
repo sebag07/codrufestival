@@ -124,13 +124,6 @@
     --reel-inset: var(--afis-lateral);
 }
 
-/* Two ticket cards share the row. Three or more keep the theme's thirds. */
-@media (min-width: 992px) {
-    .afis #tickets-sale-section .row:has(> .ticket-card:nth-child(2):last-child) > .ticket-card {
-        width: 50%;
-    }
-}
-
 .afis .info-wrap .categoriesContainer,
 .afis .singlePostContainer h1 {
     padding-right: 0;
@@ -476,10 +469,6 @@
 
 .afis #tickets-sale-section .sectionPadding {
     padding-top: 72px;
-}
-
-.afis #tickets-sale-section .row {
-    justify-content: center;
 }
 
 /* Tickets */
