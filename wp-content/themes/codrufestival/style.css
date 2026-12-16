@@ -6414,24 +6414,33 @@ f.artistInnerContainer {
 
     .codru7-hero__logo {
         justify-self: start;
-        width: 24vw;
-        max-width: 480px;
+        width: 26vw;
     }
 
     .codru7-hero__info {
         justify-self: end;
         align-items: flex-end;
         max-width: 24vw;
+        gap: 0.8vw;
     }
 
     .codru7-hero__date,
     .codru7-hero__location {
-        /* 1.75vw keeps the location label inside the 24vw column right of the 7 at every width. */
-        font-size: clamp(12px, 1.75vw, 32px);
+        /* 2.3vw keeps the date, the longest line, inside the 24vw column right of the 7 at every width. */
+        font-size: clamp(15px, 2.3vw, 64px);
+    }
+
+    /* The location takes two lines here: on one line it would have to be a quarter smaller. */
+    .codru7-hero__location {
+        line-height: 1.15;
+    }
+
+    .codru7-hero__city {
+        display: block;
     }
 
     .codru7-hero__note {
-        font-size: clamp(14px, 1.1vw, 20px);
+        font-size: clamp(14px, 1.4vw, 36px);
         text-align: right;
     }
 
@@ -6440,12 +6449,56 @@ f.artistInnerContainer {
     }
 
     .codru7-hero__button {
-        font-size: clamp(14px, 1.05vw, 18px);
+        font-size: clamp(15px, 1.42vw, 40px);
         padding: 0.9em 1.9em;
     }
 
     .codru7-hero__toggle {
         right: 24px;
         bottom: 24px;
+    }
+}
+
+/*
+ * Squarer windows, up to 3:2 (half a screen, small tablets on their side): the crop makes the 7 reach almost both
+ * edges, and a bare black logo is lost on it. Logo and info become one stack of black labels at the bottom right,
+ * beside the stem, and the play button moves to the left.
+ */
+@media (min-aspect-ratio: 801/1000) and (max-aspect-ratio: 3/2) {
+    .codru7-hero__content {
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+        gap: 10px;
+        padding-bottom: calc((100vh - 80px) * 0.13);
+    }
+
+    .codru7-hero__logo {
+        width: min(28vw, 36vh);
+        border-radius: 8px;
+        background: #000;
+    }
+
+    .codru7-hero__logo img {
+        filter: invert(100%);
+    }
+
+    .codru7-hero__info {
+        max-width: none;
+        gap: 10px;
+    }
+
+    .codru7-hero__date,
+    .codru7-hero__location {
+        font-size: clamp(16px, min(2.6vw, 3.2vh), 40px);
+    }
+
+    .codru7-hero__button {
+        font-size: clamp(16px, 2vh, 24px);
+    }
+
+    .codru7-hero__toggle {
+        right: auto;
+        left: 24px;
     }
 }
