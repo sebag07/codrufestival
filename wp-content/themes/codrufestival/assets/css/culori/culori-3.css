@@ -1,0 +1,175 @@
+/*
+ * Homepage colour variant 3: black stays the base, with colour from the headings, the ticket cards, the CODRU 7
+ * filled with the poster artwork, and one pink block for the newsletter. See includes/culori.php.
+ */
+
+.culori-3 #tickets-sale-section h2,
+.culori-3 .codru-reel__title,
+.culori-3 #brandCultureAnchor .sectionTitle,
+.culori-3 #partnersAnchor .sectionTitle,
+.culori-3 #contact h2,
+.culori-3 #newsletter h2 {
+    font-size: clamp(30px, 4vw, 60px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+}
+
+/* The form is 540px wide: any larger and "newsletter" breaks mid-word. */
+.culori-3 #newsletter h2 {
+    font-size: 36px;
+}
+
+/* Brevo's blue shield is too weak on pink. */
+.culori-3 #newsletter .svgIcon-sphere {
+    filter: brightness(0);
+}
+
+.culori-3 .codru-reel__title {
+    font-size: clamp(28px, 3.5vw, 52px);
+}
+
+.culori-3 #tickets-sale-section h2 { color: var(--codru-neon-pink); }
+.culori-3 .codru-reel__title { color: var(--codru-neon-yellow); }
+.culori-3 #brandCultureAnchor .sectionTitle { color: var(--codru-neon-orange); }
+.culori-3 #partnersAnchor .sectionTitle { color: var(--codru-neon-green); }
+.culori-3 #contact h2 { color: var(--codru-neon-yellow); }
+
+/* The default page puts Values on a grey band; here black runs through. */
+.culori-3 #brandCultureAnchor,
+.culori-3 .dark-background {
+    background: var(--codru-ink);
+}
+
+/* Tickets: solid colour cards, black text. */
+.culori-3 #tickets-sale-section .sectionPadding {
+    padding-top: 80px;
+    padding-bottom: 40px;
+}
+
+.culori-3 .card-inner {
+    --culoare: var(--codru-neon-pink);
+    background: var(--culoare);
+}
+
+.culori-3 .ticket-card:nth-child(3n + 2) .card-inner { --culoare: var(--codru-neon-yellow); }
+.culori-3 .ticket-card:nth-child(3n + 3) .card-inner { --culoare: var(--codru-neon-orange); }
+
+.culori-3 .ticket-card h3,
+.culori-3 .ticket-card p {
+    color: #000;
+}
+
+.culori-3 .ticket-card #ticket-image {
+    fill: #000;
+}
+
+.culori-3 .card-price {
+    font-size: 52px;
+    line-height: 1;
+}
+
+.culori-3 .card-button a {
+    background: #000;
+    color: var(--culoare);
+}
+
+.culori-3 .card-button a:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* With one or two tickets on sale, the artwork 7 stands in the free third column. */
+@media (min-width: 992px) {
+    .culori-3 #tickets-sale-section .row:not(:has(> .ticket-card:nth-child(3)))::after {
+        content: "";
+        flex: 0 0 33.333%;
+        min-height: 350px;
+        margin: -56px 0 -32px;
+        background: url("../../../images/codru7/culori/sapte-afis.webp") right center / contain no-repeat;
+    }
+}
+
+/* The theme's logo grid is wider than its slide, which cuts the last logos at the edge. */
+@media (min-width: 1201px) {
+    .culori-3 .partners-grid {
+        width: 100%;
+    }
+
+    .culori-3 .partner-item {
+        padding: 0;
+    }
+}
+
+/* Newsletter: the one full-width colour block, with a black 7 beside the form. */
+.culori-3 footer > .container-fluid {
+    padding: 0;
+}
+
+.culori-3 #contact {
+    padding: 0 12px 88px !important;
+}
+
+.culori-3 #newsletter {
+    position: relative;
+    overflow: hidden;
+    padding: 32px 12px;
+    background: var(--codru-neon-pink);
+}
+
+.culori-3 #newsletter + .row {
+    padding-top: 56px;
+}
+
+.culori-3 #newsletter h2,
+.culori-3 #newsletter .sib-form label,
+.culori-3 #newsletter .sib-form p,
+.culori-3 #newsletter .entry__specification {
+    color: #000 !important;
+}
+
+.culori-3 #newsletter .sib-form-block__button {
+    background: #000;
+    color: var(--codru-neon-pink);
+}
+
+.culori-3 #newsletter .sib-form-block__button:hover {
+    background: #fff;
+    color: #000;
+}
+
+@media (min-width: 1300px) {
+    .culori-3 #newsletter::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: -3vw;
+        width: 30vw;
+        max-width: 520px;
+        aspect-ratio: 157 / 179;
+        background: url("../../../images/codru7/culori/sapte.svg") center / contain no-repeat;
+        transform: translateY(-50%);
+        pointer-events: none;
+    }
+}
+
+/* The plugin's red is too faint here at this size. */
+.culori-3 #contact em.wpforms-error {
+    color: var(--codru-neon-orange) !important;
+}
+
+@media (max-width: 767px) {
+    /* Keeps "Contactează-ne" on one line. !important because style.css caps heading sizes with it. */
+    .culori-3 #contact h2 {
+        font-size: min(6.2vw, 28px) !important;
+    }
+
+    .culori-3 #tickets-sale-section .sectionPadding {
+        padding-top: 56px;
+        padding-bottom: 24px;
+    }
+
+    .culori-3 #contact {
+        padding-bottom: 56px !important;
+    }
+}

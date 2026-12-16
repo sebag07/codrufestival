@@ -1,0 +1,254 @@
+/*
+ * Homepage colour variant 2: each section is one solid brand colour with black text. See includes/culori.php.
+ *
+ * Each section pairs its colour with black only: cards and buttons are black with the section's colour.
+ * Values is the exception: a black section where every tile has its own colour.
+ */
+
+.culori-2 #tickets-sale-section { --culoare: var(--codru-neon-yellow); }
+.culori-2 #festival-reel { --culoare: var(--codru-neon-orange); }
+.culori-2 .codru-plantare-teaser,
+.culori-2 #partnersAnchor { --culoare: var(--codru-neon-green); }
+.culori-2 #contact { --culoare: var(--codru-neon-yellow); }
+.culori-2 #newsletter { --culoare: var(--codru-neon-pink); }
+.culori-2 footer { --culoare: var(--codru-neon-orange); }
+
+.culori-2 #tickets-sale-section,
+.culori-2 #festival-reel,
+.culori-2 .codru-plantare-teaser,
+.culori-2 #partnersAnchor,
+.culori-2 #contact,
+.culori-2 #newsletter,
+.culori-2 footer {
+    background: var(--culoare);
+    color: #000;
+}
+
+.culori-2 #tickets-sale-section h2,
+.culori-2 .codru-reel__title,
+.culori-2 #brandCultureAnchor .sectionTitle,
+.culori-2 #partnersAnchor .sectionTitle,
+.culori-2 #contact h2,
+.culori-2 #newsletter h2 {
+    color: #000;
+    font-size: clamp(30px, 4vw, 60px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+}
+
+/* The form is 540px wide: any larger and "newsletter" breaks mid-word. */
+.culori-2 #newsletter h2 {
+    font-size: 36px;
+}
+
+/* Brevo's blue shield is too weak on pink. */
+.culori-2 #newsletter .svgIcon-sphere {
+    filter: brightness(0);
+}
+
+.culori-2 .codru-reel__title {
+    font-size: clamp(28px, 3.5vw, 52px);
+}
+
+.culori-2 #tickets-sale-section .sectionPadding,
+.culori-2 #brandCultureAnchor .sectionPadding {
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+/* Tickets */
+.culori-2 #tickets-sale-section .row {
+    justify-content: center;
+}
+
+.culori-2 .card-inner {
+    background: #000;
+}
+
+.culori-2 .card-button a {
+    background: var(--culoare);
+}
+
+.culori-2 .card-button a:hover {
+    background: #fff;
+}
+
+/* Aftermovie and photos */
+.culori-2 .codru-reel__arrows button,
+.culori-2 .codru-reel__arrows button:disabled {
+    background: #000;
+    color: var(--culoare);
+}
+
+.culori-2 .codru-reel__arrows button:hover:not(:disabled) {
+    background: #fff;
+    color: #000;
+}
+
+.culori-2 .codru-reel__play {
+    background: var(--culoare);
+}
+
+.culori-2 .codru-reel__tile.has-shape {
+    background: #000;
+}
+
+.culori-2 .codru-reel__more,
+.culori-2 .codru-reel__more:visited {
+    background: #000;
+    color: var(--culoare);
+}
+
+.culori-2 .codru-reel__more:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* Values: black, so the tiles can use all four colours. */
+.culori-2 #brandCultureAnchor {
+    background: #000;
+}
+
+.culori-2 #brandCultureAnchor .sectionTitle {
+    color: var(--codru-neon-pink);
+}
+
+/* Planting card and partners share the green. */
+.culori-2 .codru-plantare-teaser {
+    padding: 72px 0 24px;
+}
+
+.culori-2 .codru-plantare-teaser__card {
+    background: #000;
+    color: #fff;
+}
+
+.culori-2 .codru-plantare-teaser__button {
+    background: var(--culoare);
+    color: #000;
+}
+
+.culori-2 #partnersAnchor .sectionPadding {
+    padding: 40px 12px 80px;
+}
+
+.culori-2 #partnersAnchor .sectionTitle {
+    margin-bottom: 32px;
+}
+
+/* The white logos turn black. The half turn of the hue gives the two coloured ones (TEG, Radio ZU) their own red and
+   green back, which the inversion alone swaps for blue and pink. */
+.culori-2 .partner-item img {
+    filter: invert(100%) hue-rotate(180deg);
+}
+
+/* The theme's logo grid is wider than its slide, which cuts the last logos at the edge. */
+@media (min-width: 1201px) {
+    .culori-2 .partners-grid {
+        width: 100%;
+    }
+
+    .culori-2 .partner-item {
+        padding: 0;
+    }
+}
+
+/* Contact and newsletter */
+.culori-2 footer {
+    padding-bottom: 48px;
+}
+
+.culori-2 footer > .container-fluid {
+    padding: 0;
+}
+
+.culori-2 #contact {
+    padding: 24px 12px 88px !important;
+}
+
+.culori-2 #newsletter {
+    padding: 24px 12px;
+}
+
+.culori-2 #newsletter + .row {
+    padding-top: 56px;
+}
+
+/* Footer: the last colour block, with black logos, icons and links. */
+.culori-2 .footer-logo,
+.culori-2 .footerItems img,
+.culori-2 .footerSocials a img {
+    filter: brightness(0);
+}
+
+.culori-2 .footerItems a,
+.culori-2 .footerItems span,
+.culori-2 .footerTerms a,
+.culori-2 .footerTermsMobile a {
+    color: #000;
+}
+
+.culori-2 .footerItems a:hover,
+.culori-2 .footerItems a:hover span,
+.culori-2 .footerTerms a:hover,
+.culori-2 .footerTermsMobile a:hover {
+    color: #000;
+    text-decoration: underline;
+}
+
+.culori-2 .footerSocials a img:hover {
+    filter: brightness(0) invert(100%);
+}
+
+.culori-2 #contact p,
+.culori-2 #contact .wpforms-field-label-inline,
+.culori-2 #contact .wpforms-confirmation-container-full .tw-data-text,
+.culori-2 #newsletter .sib-form label,
+.culori-2 #newsletter .sib-form p,
+.culori-2 #newsletter .entry__specification {
+    color: #000 !important;
+}
+
+.culori-2 #contact .wpforms-field input,
+.culori-2 #contact .wpforms-field textarea {
+    border: 2px solid #000;
+}
+
+.culori-2 #newsletter .sib-form .entry__field {
+    border: 2px solid #000 !important;
+}
+
+.culori-2 #contact .wpforms-submit,
+.culori-2 #newsletter .sib-form-block__button {
+    background: #000;
+    color: var(--culoare);
+}
+
+.culori-2 #contact .wpforms-submit:hover,
+.culori-2 #newsletter .sib-form-block__button:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* The plugin's red is too faint here at this size. */
+.culori-2 #contact em.wpforms-error {
+    color: #000 !important;
+}
+
+@media (max-width: 767px) {
+    /* Keeps "Contactează-ne" on one line. !important because style.css caps heading sizes with it. */
+    .culori-2 #contact h2 {
+        font-size: min(6.2vw, 28px) !important;
+    }
+
+    .culori-2 #tickets-sale-section .sectionPadding,
+    .culori-2 #brandCultureAnchor .sectionPadding {
+        padding-top: 56px;
+        padding-bottom: 56px;
+    }
+
+    .culori-2 #contact {
+        padding-bottom: 56px !important;
+    }
+}

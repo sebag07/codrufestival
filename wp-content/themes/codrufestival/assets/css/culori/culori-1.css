@@ -1,0 +1,240 @@
+/*
+ * Homepage colour variant 1: the poster artwork behind the whole page. See includes/culori.php.
+ *
+ * What keeps it readable: the artwork is a still image, without the 7 and with its halftone dots smoothed out; it
+ * stays in place while the page scrolls over it; and everything set straight on it is black, which keeps at least
+ * 5.6:1 contrast on its darkest spot. Cards stay black with neon or white text.
+ */
+
+/* Under the artwork, so black text never meets the theme's black page. */
+.culori-1 {
+    background: var(--codru-neon-yellow);
+}
+
+/* A fixed layer rather than background-attachment: fixed, which iOS ignores. */
+.culori-1::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    background: var(--codru-neon-yellow) url("../../../images/codru7/culori/fundal-afis.webp") center / cover no-repeat;
+    pointer-events: none;
+}
+
+.culori-1 footer,
+.culori-1 #brandCultureAnchor,
+.culori-1 .dark-background {
+    background: none;
+}
+
+/* Section headings: black, straight on the artwork. */
+.culori-1 #tickets-sale-section h2,
+.culori-1 .codru-reel__title,
+.culori-1 #brandCultureAnchor .sectionTitle,
+.culori-1 #partnersAnchor .sectionTitle,
+.culori-1 #contact h2,
+.culori-1 #newsletter h2 {
+    color: #000;
+    font-size: clamp(30px, 4vw, 60px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+}
+
+.culori-1 .codru-reel__title {
+    font-size: clamp(28px, 3.5vw, 52px);
+}
+
+/* The form is 540px wide: any larger and "newsletter" breaks mid-word. */
+.culori-1 #newsletter h2 {
+    font-size: 36px;
+}
+
+/* Tickets */
+.culori-1 #tickets-sale-section .sectionPadding {
+    padding-top: 72px;
+}
+
+.culori-1 #tickets-sale-section .row {
+    justify-content: center;
+}
+
+.culori-1 .card-inner {
+    background: #000;
+}
+
+.culori-1 .codru-reel-section {
+    padding: 48px 0 64px;
+}
+
+.culori-1 .codru-reel__arrows button,
+.culori-1 .codru-reel__arrows button:disabled {
+    background: #000;
+    color: var(--codru-neon-yellow);
+}
+
+.culori-1 .codru-reel__arrows button:hover:not(:disabled) {
+    background: #fff;
+    color: #000;
+}
+
+/* Values: neon tiles would disappear into the artwork, so they swap to black with neon text. */
+.culori-1 .codru-brand-culture-card {
+    background: #000;
+    color: var(--codru-value-accent);
+}
+
+.culori-1 .codru-brand-culture-card__description,
+.culori-1 .codru-brand-culture-cards .codru-brand-culture-card__description p {
+    color: #fff;
+}
+
+.culori-1 .codru-brand-culture-cards {
+    gap: 2px;
+    background: #333;
+}
+
+@media (hover: hover) {
+    .culori-1 .codru-brand-culture-card:hover {
+        background: var(--codru-value-accent);
+        color: #000;
+    }
+
+    .culori-1 .codru-brand-culture-card:hover .codru-brand-culture-card__description,
+    .culori-1 .codru-brand-culture-cards .codru-brand-culture-card:hover .codru-brand-culture-card__description p {
+        color: #000;
+    }
+}
+
+/* Planting card */
+.culori-1 .codru-plantare-teaser {
+    padding: 32px 0;
+}
+
+.culori-1 .codru-plantare-teaser__card {
+    background: #000;
+    color: #fff;
+}
+
+.culori-1 .codru-plantare-teaser__title {
+    color: var(--codru-neon-green);
+}
+
+.culori-1 .codru-plantare-teaser__button {
+    background: var(--codru-neon-green);
+    color: #000;
+}
+
+/* Partners: the white logos turn black. The half turn of the hue gives the two coloured ones (TEG, Radio ZU) their
+   own red and green back, which the inversion alone swaps for blue and pink. */
+.culori-1 #partnersAnchor .sectionPadding {
+    padding: 72px 12px 40px;
+}
+
+.culori-1 #partnersAnchor .sectionTitle {
+    margin-bottom: 32px;
+}
+
+.culori-1 .partner-item img {
+    filter: invert(100%) hue-rotate(180deg);
+}
+
+/* The theme's logo grid is wider than its slide, which cuts the last logos at the edge. */
+@media (min-width: 1201px) {
+    .culori-1 .partners-grid {
+        width: 100%;
+    }
+
+    .culori-1 .partner-item {
+        padding: 0;
+    }
+}
+
+/* Contact and newsletter: the forms keep their white fields, the text around them is black. */
+.culori-1 #contact,
+.culori-1 #newsletter {
+    padding: 40px 12px !important;
+}
+
+.culori-1 #contact p,
+.culori-1 #contact .wpforms-field-label-inline,
+.culori-1 #contact .wpforms-confirmation-container-full .tw-data-text,
+.culori-1 #newsletter .sib-form label,
+.culori-1 #newsletter .sib-form p,
+.culori-1 #newsletter .entry__specification {
+    color: #000 !important;
+}
+
+/* The theme's light weight gets lost on the artwork. */
+.culori-1 #contact p {
+    font-weight: 500;
+}
+
+/* Brevo's blue shield is too weak on the artwork. */
+.culori-1 #newsletter .svgIcon-sphere {
+    filter: brightness(0);
+}
+
+/* The footer closes the page on solid black. */
+.culori-1 footer {
+    padding-bottom: 0;
+}
+
+.culori-1 footer > .container-fluid {
+    padding: 0;
+}
+
+.culori-1 footer > .container-fluid > .row {
+    background: #000;
+}
+
+.culori-1 #newsletter + .row {
+    margin-top: 48px !important;
+    padding-top: 48px;
+}
+
+.culori-1 footer > .container-fluid > .row:last-child {
+    padding-bottom: 48px;
+}
+
+/* The hero melts into the artwork instead of ending in a hard edge. */
+@media (min-aspect-ratio: 801/1000) {
+    .culori-1 .codru7-hero {
+        background: none;
+    }
+
+    .culori-1 .codru7-hero__media {
+        -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent);
+        mask-image: linear-gradient(to bottom, #000 86%, transparent);
+    }
+
+    .culori-1 .codru7-hero__toggle {
+        bottom: 16%;
+    }
+}
+
+@media (max-aspect-ratio: 4/5) {
+    .culori-1 .codru7-hero {
+        background: linear-gradient(to bottom, var(--codru-neon-pink) 82%, transparent);
+    }
+
+    .culori-1::after {
+        background-position: 12% center;
+    }
+}
+
+/* The plugin's red is too faint on the artwork. */
+.culori-1 #contact em.wpforms-error {
+    color: #000 !important;
+}
+
+@media (max-width: 767px) {
+    /* Keeps "Contactează-ne" on one line. !important because style.css caps heading sizes with it. */
+    .culori-1 #contact h2 {
+        font-size: min(6.2vw, 28px) !important;
+    }
+}

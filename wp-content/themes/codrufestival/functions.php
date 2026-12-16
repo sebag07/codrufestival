@@ -8,6 +8,7 @@ require get_template_directory() . '/includes/spin-wheel.php';
 require get_template_directory() . '/includes/careers.php';
 require get_template_directory() . '/includes/plantations.php';
 require get_template_directory() . '/includes/festival-gallery.php';
+require get_template_directory() . '/includes/culori.php';
 
 function codrufestival_theme_setup()
 {
