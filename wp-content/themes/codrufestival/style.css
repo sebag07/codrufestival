@@ -6449,3 +6449,18 @@ f.artistInnerContainer {
         bottom: 24px;
     }
 }
+
+/*
+ * Phones: the header right above already shows the logo. It is the page's h1, so it only leaves the screen and stays
+ * there for screen readers and search engines. The 7 takes its room.
+ */
+@media (max-width: 767px) {
+    .codru7-hero__logo {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+}
