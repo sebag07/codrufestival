@@ -6414,34 +6414,24 @@ f.artistInnerContainer {
 
     .codru7-hero__logo {
         justify-self: start;
-        width: 25vw;
-        max-width: 600px;
+        width: 24vw;
+        max-width: 480px;
     }
 
     .codru7-hero__info {
         justify-self: end;
         align-items: flex-end;
         max-width: 24vw;
-        gap: clamp(8px, 0.7vw, 16px);
     }
 
     .codru7-hero__date,
     .codru7-hero__location {
-        /* Up to 2.3vw keeps the date, the longest line, inside the 24vw column right of the 7. */
-        font-size: clamp(15px, 2vw, 48px);
-    }
-
-    /* The location takes two lines here: on one line it would not fit beside the 7. */
-    .codru7-hero__location {
-        line-height: 1.15;
-    }
-
-    .codru7-hero__city {
-        display: block;
+        /* 1.75vw keeps the location label inside the 24vw column right of the 7 at every width. */
+        font-size: clamp(12px, 1.75vw, 32px);
     }
 
     .codru7-hero__note {
-        font-size: clamp(14px, 1.2vw, 26px);
+        font-size: clamp(14px, 1.1vw, 20px);
         text-align: right;
     }
 
@@ -6450,7 +6440,7 @@ f.artistInnerContainer {
     }
 
     .codru7-hero__button {
-        font-size: clamp(15px, 1.25vw, 28px);
+        font-size: clamp(14px, 1.05vw, 18px);
         padding: 0.9em 1.9em;
     }
 
@@ -6491,7 +6481,7 @@ f.artistInnerContainer {
 
     .codru7-hero__date,
     .codru7-hero__location {
-        font-size: clamp(16px, min(2.6vw, 3.2vh), 40px);
+        font-size: clamp(14px, min(2.2vw, 2.8vh), 32px);
     }
 
     .codru7-hero__button {

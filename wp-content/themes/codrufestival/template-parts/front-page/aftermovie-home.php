@@ -52,7 +52,7 @@ $hero_video_version = '1';
 
         <div class="codru7-hero__info">
             <p class="codru7-hero__date"><time datetime="2027-08-27">27–29 AUGUST 2027</time></p>
-            <p class="codru7-hero__location">PĂDUREA VERDE, <span class="codru7-hero__city">TIMIȘOARA</span></p>
+            <p class="codru7-hero__location">PĂDUREA VERDE, TIMIȘOARA</p>
 
             <?php if (codrufestival_is_efa_voting_open()) : ?>
                 <p class="codru7-hero__note">
