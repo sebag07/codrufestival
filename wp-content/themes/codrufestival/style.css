@@ -6414,23 +6414,24 @@ f.artistInnerContainer {
 
     .codru7-hero__logo {
         justify-self: start;
-        width: 26vw;
+        width: 25vw;
+        max-width: 600px;
     }
 
     .codru7-hero__info {
         justify-self: end;
         align-items: flex-end;
         max-width: 24vw;
-        gap: 0.8vw;
+        gap: clamp(8px, 0.7vw, 16px);
     }
 
     .codru7-hero__date,
     .codru7-hero__location {
-        /* 2.3vw keeps the date, the longest line, inside the 24vw column right of the 7 at every width. */
-        font-size: clamp(15px, 2.3vw, 64px);
+        /* Up to 2.3vw keeps the date, the longest line, inside the 24vw column right of the 7. */
+        font-size: clamp(15px, 2vw, 48px);
     }
 
-    /* The location takes two lines here: on one line it would have to be a quarter smaller. */
+    /* The location takes two lines here: on one line it would not fit beside the 7. */
     .codru7-hero__location {
         line-height: 1.15;
     }
@@ -6440,7 +6441,7 @@ f.artistInnerContainer {
     }
 
     .codru7-hero__note {
-        font-size: clamp(14px, 1.4vw, 36px);
+        font-size: clamp(14px, 1.2vw, 26px);
         text-align: right;
     }
 
@@ -6449,7 +6450,7 @@ f.artistInnerContainer {
     }
 
     .codru7-hero__button {
-        font-size: clamp(15px, 1.42vw, 40px);
+        font-size: clamp(15px, 1.25vw, 28px);
         padding: 0.9em 1.9em;
     }
 
