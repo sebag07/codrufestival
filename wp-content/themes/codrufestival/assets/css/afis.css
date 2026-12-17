@@ -350,6 +350,27 @@
     }
 }
 
+/* The tilt pulls two corners away from the cursor. Without this invisible margin the hover is lost there, the button
+   tilts back under the cursor and the two repeat as a flicker. */
+.afis :is(
+    .codru-general-button,
+    .codru7-hero__button,
+    .heroButtonMenu,
+    #contact .wpforms-submit,
+    .sib-form-block__button,
+    .codru-job-form button:not([role], [data-slot='attachment-trigger']),
+    .card-button a,
+    .button404,
+    .thank-you-button,
+    .info-cta,
+    .codru-footer li a
+):hover::before {
+    content: "";
+    position: absolute;
+    inset: -7px 0;
+    z-index: -1;
+}
+
 /* They turn white on hover, which needs an outline to stand out on the artwork. */
 .afis :is(.wpforms-submit, .sib-form-block__button, .codru-general-button, .button404, .thank-you-button, .codru-job-form button[type='submit']):hover {
     box-shadow: 0 0 0 2px #000 !important;
