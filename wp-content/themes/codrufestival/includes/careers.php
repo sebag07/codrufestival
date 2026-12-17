@@ -5,8 +5,10 @@ declare(strict_types=1);
 const CODRUFESTIVAL_JOB_POST_TYPE = 'job_opening';
 const CODRUFESTIVAL_JOB_DEPARTMENT_TAXONOMY = 'job_department';
 const CODRUFESTIVAL_CAREERS_TEMPLATE = 'templates/careers.php';
-const CODRUFESTIVAL_CAREERS_SLUG = 'cariere';
-const CODRUFESTIVAL_CAREERS_REWRITE_VERSION = '1';
+// The listing page, in both languages, and the start of every job URL. After changing it, raise the version below.
+const CODRUFESTIVAL_CAREERS_SLUG = 'jobs';
+const CODRUFESTIVAL_CAREERS_OLD_SLUGS = array('cariere', 'careers');
+const CODRUFESTIVAL_CAREERS_REWRITE_VERSION = '2';
 const CODRUFESTIVAL_CAREERS_NAMESPACE = 'codrufestival/v1';
 const CODRUFESTIVAL_CAREERS_ROUTE = '/careers/apply';
 // Brevo documents a 4 MB limit per attachment for transactional email.
@@ -68,7 +70,7 @@ function codrufestival_careers_register_content_types(): void
 add_action('init', 'codrufestival_careers_register_content_types');
 
 /**
- * Deploys only pull files, so rewrite rules for the job URLs must refresh themselves.
+ * Deploys only pull files, so the listing pages' slug and the rewrite rules for the job URLs must refresh themselves.
  */
 function codrufestival_careers_refresh_rewrite_rules(): void
 {
@@ -76,11 +78,62 @@ function codrufestival_careers_refresh_rewrite_rules(): void
         return;
     }
 
+    codrufestival_careers_rename_listing_pages();
     flush_rewrite_rules(false);
+
+    // Yoast stores each URL, and would keep the old ones in canonical links and sitemaps.
+    if (function_exists('YoastSEO')) {
+        YoastSEO()->helpers->indexable->reset_permalink_indexables('post', CODRUFESTIVAL_JOB_POST_TYPE);
+        YoastSEO()->helpers->indexable->reset_permalink_indexables('post', 'page');
+    }
+
     update_option('codrufestival_careers_rewrite_version', CODRUFESTIVAL_CAREERS_REWRITE_VERSION);
 }
 
 add_action('init', 'codrufestival_careers_refresh_rewrite_rules', 20);
+
+/**
+ * Written straight to the table: WordPress would turn the second language's slug into "jobs-2", while WPML tells the
+ * two pages apart by language.
+ */
+function codrufestival_careers_rename_listing_pages(): void
+{
+    global $wpdb;
+
+    $page_ids = get_posts(array(
+        'post_type' => 'page',
+        'post_status' => 'any',
+        'numberposts' => -1,
+        'fields' => 'ids',
+        'meta_key' => '_wp_page_template',
+        'meta_value' => CODRUFESTIVAL_CAREERS_TEMPLATE,
+        'suppress_filters' => true,
+    ));
+
+    foreach ($page_ids as $page_id) {
+        $wpdb->update($wpdb->posts, array('post_name' => CODRUFESTIVAL_CAREERS_SLUG), array('ID' => $page_id));
+        clean_post_cache($page_id);
+    }
+}
+
+/** Job ads are shared, so links from before the slug changed keep working: /en/careers/ goes to /en/jobs/. */
+function codrufestival_careers_redirect_old_urls(): void
+{
+    $path = (string) wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
+    $old_slugs = implode('|', CODRUFESTIVAL_CAREERS_OLD_SLUGS);
+
+    if (!preg_match('#^(/(?:en/)?)(?:' . $old_slugs . ')(/.*)?$#', $path, $parts)) {
+        return;
+    }
+
+    $query = (string) wp_parse_url($_SERVER['REQUEST_URI'], PHP_URL_QUERY);
+    $url = $parts[1] . CODRUFESTIVAL_CAREERS_SLUG . trailingslashit($parts[2] ?? '/') . ($query !== '' ? '?' . $query : '');
+
+    wp_safe_redirect($url, 301);
+    exit;
+}
+
+add_action('template_redirect', 'codrufestival_careers_redirect_old_urls', 1);
 
 function codrufestival_careers_enqueue_form_script(): void
 {
